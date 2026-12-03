@@ -7,6 +7,9 @@ const readState = (page) =>
 
 async function openWorld(page) {
   await page.goto("/");
+  await page
+    .getByRole("button", { name: "Founder district", exact: true })
+    .click();
   const world = page.getByRole("region", {
     name: "Entrepreneurship game world",
     exact: true,

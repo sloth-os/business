@@ -1,4 +1,14 @@
 import {
+  createSimulation,
+  simulationFixedCost,
+  marketOutlook,
+  districtStats,
+  positions,
+  simulateOperations,
+  settleSimulation,
+  validateSimulation,
+} from "./simulation.js";
+import {
   countries,
   getCountry,
   countryReadiness,
@@ -135,6 +145,7 @@ export function initialState(ventureId = "morrow", name, countryId = "us") {
   const venture = ventures.find((v) => v.id === ventureId) || ventures[0];
   return {
     version: 1,
+    simulation: createSimulation(venture.id),
     ...governmentState(countryId),
     ventureId: venture.id,
     name: name?.trim().slice(0, 30) || venture.name,
@@ -218,7 +229,8 @@ export const unitCost = (state) =>
 export const netPrice = (state) =>
   round(state.price / (1 + indirectRate(state)));
 export const contribution = (state) => round(netPrice(state) - unitCost(state));
-export const fixedCost = (state) => Math.max(250, state.overhead);
+export const fixedCost = (state) =>
+  Math.max(250, state.overhead) + simulationFixedCost(state);
 export const breakEven = (state) =>
   contribution(state) > 0
     ? Math.ceil(
@@ -1390,7 +1402,15 @@ export function projectWeek(state) {
   const salesSuspended = state.launched && !readiness.canLaunch;
   const churnRate = state.launched
     ? clamp(
-        0.145 - state.fit * 0.00065 - state.trust * 0.00055 - state.retention,
+        0.145 -
+          state.fit * 0.00065 -
+          state.trust * 0.00055 -
+          state.retention +
+          (state.simulation
+            ? (positions.find((p) => p.id === state.simulation.position)
+                ?.churn || 0) -
+              state.simulation.assignments.support * 0.004
+            : 0),
         0.015,
         0.18,
       )
@@ -1399,14 +1419,23 @@ export function projectWeek(state) {
   const priceEffect = Math.pow(getVenture(state).price / state.price, 1.35);
   const rawDemand =
     (state.awareness * 0.2 + state.leads * 0.2 + 3) *
-    (0.35 + state.fit / 100) *
-    (0.4 + state.quality / 100) *
-    priceEffect *
-    (0.65 + state.trust / 200);
-  const capacity = Math.round(
+      (0.35 + state.fit / 100) *
+      (0.4 + state.quality / 100) *
+      priceEffect *
+      (0.65 + state.trust / 200) *
+      marketOutlook(state).factor +
+    districtStats(state).demandBonus;
+  const baseCapacity = Math.round(
     (25 + state.quality * 1.35 + state.team * 40) *
-      (employmentOverdue ? 0.8 : 1),
+      (!state.simulation && employmentOverdue ? 0.8 : 1),
   );
+  const simStats = districtStats(state);
+  const capacity = state.simulation
+    ? Math.floor(
+        Math.min(baseCapacity, simStats.production, simStats.logistics) *
+          (employmentOverdue ? 0.8 : 1),
+      )
+    : baseCapacity;
   const newCustomers =
     state.launched && !salesSuspended
       ? Math.max(
@@ -1418,15 +1447,27 @@ export function projectWeek(state) {
         )
       : 0;
   const customers = Math.max(0, state.customers - churned + newCustomers);
-  const billableCustomers = salesSuspended ? 0 : customers;
-  const grossSales = round(billableCustomers * state.price);
+  const operations = simulateOperations(state, customers, baseCapacity);
+  const billableCustomers = operations
+    ? operations.served
+    : salesSuspended
+      ? 0
+      : customers;
+  const grossSales = round(
+    billableCustomers * state.price + (operations?.contractGross || 0),
+  );
   const vatRate = indirectRate(state);
   const indirectTaxCollected = round(grossSales - grossSales / (1 + vatRate));
   const revenue = round(grossSales - indirectTaxCollected);
-  const variableCosts = round(billableCustomers * unitCost(state));
-  const indirectTaxCredits = round(variableCosts * vatRate);
+  const variableCosts = operations
+    ? round(operations.goodsCost + operations.lossCost)
+    : round(billableCustomers * unitCost(state));
+  const indirectTaxCredits = round(
+    (operations ? operations.procurement : variableCosts) * vatRate,
+  );
+  const operatingCharges = operations?.contractPenalties || 0;
   const fixedCosts = fixedCost(state);
-  const profit = round(revenue - variableCosts - fixedCosts);
+  const profit = round(revenue - variableCosts - fixedCosts - operatingCharges);
   const grantReview = reviewGrants(state);
   const grantIncome = grantReview.income;
   // Experiments are expensed in this simplified model. Government fines are
@@ -1455,7 +1496,12 @@ export function projectWeek(state) {
       Math.max(0, indirectTaxBalance),
   );
   const expenses = round(
-    variableCosts + fixedCosts + state.spend + penalties + incomeTaxPaid,
+    variableCosts +
+      fixedCosts +
+      operatingCharges +
+      state.spend +
+      penalties +
+      incomeTaxPaid,
   );
   // VAT collections/input credits/remittances are balance-sheet cash flows,
   // not income or operating expenses. Spending and financing paid during the
@@ -1466,7 +1512,8 @@ export function projectWeek(state) {
       expenses +
       indirectTaxCollected -
       indirectTaxCredits -
-      indirectTaxPaid,
+      indirectTaxPaid +
+      (operations?.cashBridge || 0),
   );
   const cash = round(
     state.cash +
@@ -1475,11 +1522,15 @@ export function projectWeek(state) {
       penalties -
       incomeTaxPaid +
       indirectTaxCollected -
-      indirectTaxCredits -
-      indirectTaxPaid,
+      (operations ? 0 : indirectTaxCredits) -
+      indirectTaxPaid +
+      (operations ? operations.goodsCost + operations.lossCost : 0),
   );
   return {
     week: state.week,
+    operations,
+    inventoryCashAdjustment: operations?.cashBridge || 0,
+    operatingCharges,
     customers,
     newCustomers,
     churned,
@@ -1599,7 +1650,7 @@ export function endWeek(state) {
     pendingEvent:
       !finished && events[state.week] ? events[state.week].id : null,
   };
-  return { state: next, result: report };
+  return { state: settleSimulation(next, report, state), result: report };
 }
 
 export function getEvent(state) {
@@ -1902,7 +1953,7 @@ function validateCoreSave(value) {
         ["id", "title", "category", "feedback", "learning", "lesson"].every(
           (k) => typeof l[k] === "string",
         ) &&
-        ["experiment", "moment", "government"].includes(l.type) &&
+        ["experiment", "moment", "government", "management"].includes(l.type) &&
         whole(l.week, 1, 12) &&
         finite(l.cost),
     )
@@ -2191,7 +2242,13 @@ function validateGovernmentSave(value) {
 }
 
 export function validateSave(value) {
-  if (!validateCoreSave(value)) return false;
+  if (!validateCoreSave(value) || !validateSimulation(value.simulation))
+    return false;
+  if (
+    value.simulation?.employees > 0 &&
+    value.compliance?.workforceSince == null
+  )
+    return false;
   const hasGovernment = [
     "countryRulesVersion",
     "countryId",
@@ -2216,6 +2273,8 @@ export function migrateSave(value) {
   }
   if (!validateSave(value)) return null;
   const saved = JSON.parse(JSON.stringify(value));
+  if (saved.simulation === undefined)
+    saved.simulation = createSimulation(saved.ventureId, saved.week);
   if (saved.countryRulesVersion === COUNTRY_RULES_VERSION) return saved;
   const additions = governmentState("us", saved.week, true);
   if (saved.launched) {

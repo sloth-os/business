@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  initialState,
+  initialState as createInitialState,
   countries,
   getCountry,
   countryReadiness,
@@ -27,6 +27,11 @@ import {
   MAX_WEEKS,
   ACTIONS_PER_WEEK,
 } from "../src/engine.js";
+
+const initialState = (...args) => ({
+  ...createInitialState(...args),
+  simulation: null,
+});
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const cents = (amount) => Math.round(amount * 100);

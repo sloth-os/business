@@ -497,7 +497,7 @@ export function countryReadiness(state) {
     [
       "employment",
       "Worker classification & employment",
-      state.team > 0,
+      state.team > 0 || (state.simulation?.employees || 0) > 0,
       Math.max((workforceSince ?? state.week) + 1, grace),
     ],
   ];

@@ -29,6 +29,7 @@ const initialState = (...args) => {
   const state = createInitialState(...args);
   return {
     ...state,
+    simulation: null,
     compliance: {
       ...state.compliance,
       launch: { completedWeek: 1 },

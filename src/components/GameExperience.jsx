@@ -35,6 +35,8 @@ import {
   availableCash,
 } from "../engine.js";
 import { Brand, Icon, Progress } from "./ui.jsx";
+import StrategyDistrict from "./StrategyDistrict.jsx";
+import { Building2, Map } from "lucide-react";
 import GameWorld, { locations } from "./GameWorld.jsx";
 import PwaAvailability from "./PwaAvailability.jsx";
 import "../game.css";
@@ -48,9 +50,24 @@ export default function GameExperience({
   modalOpen,
   saveStatus,
   onEndWeek,
+  onManage,
   children,
   audio,
 }) {
+  const [mapMode, setMapMode] = useState(() => {
+    try {
+      return localStorage.getItem("foundry.map.mode") || "strategy";
+    } catch {
+      return "strategy";
+    }
+  });
+  const strategyMode = !!game.simulation && mapMode === "strategy";
+  function changeMap(mode) {
+    setMapMode(mode);
+    try {
+      localStorage.setItem("foundry.map.mode", mode);
+    } catch {}
+  }
   const [selected, setSelected] = useState("market");
   const [phase, setPhase] = useState(() => {
     try {
@@ -148,7 +165,7 @@ export default function GameExperience({
 
   return (
     <div
-      className={`game-experience game-phase-${phase} ${page !== "dashboard" ? "has-dossier" : ""}`}
+      className={`game-experience ${strategyMode ? "strategy-mode" : "founder-mode"} game-phase-${phase} ${page !== "dashboard" ? "has-dossier" : ""}`}
     >
       <div className="game-atmosphere" aria-hidden="true">
         <div className="atmosphere-orb" />
@@ -232,7 +249,10 @@ export default function GameExperience({
       >
         <div className="district-title">
           <span>
-            <i /> STORY 01 · THE FIRST SPARK
+            <i />{" "}
+            {strategyMode
+              ? "SCENARIO 01 · FROM SPARK TO SYSTEM"
+              : "STORY 01 · THE FIRST SPARK"}
           </span>
           <h2>
             The Founder's District<span>.</span>
@@ -243,197 +263,232 @@ export default function GameExperience({
             {phase === "day" ? "A new day to build" : "The ideas stay awake"}
           </p>
         </div>
-        <GameWorld
-          active={page === "dashboard" && !modalOpen}
-          game={game}
-          phase={phase}
-          selected={selected}
-          onSelect={(id) => {
-            setSelected(id);
-            if (window.matchMedia("(max-width:760px)").matches)
-              setLocationOpen(true);
-          }}
-        />
-        <div className="world-chapter-stamp" aria-hidden="true">
-          <span>EXPLORE. EXPERIMENT. EVOLVE.</span>
-          <i />
-          <span>YOUR NEXT CHAPTER IS UNWRITTEN.</span>
-        </div>
-
-        <aside
-          className={`mission-control ${missionExpanded ? "is-expanded" : ""}`}
-          aria-label="Current mission"
-        >
-          <div className="mission-eyebrow">
-            <span>
-              <Flag size={13} /> YOUR STORY, IN MOTION
-            </span>
+        {game.simulation && (
+          <div className="map-mode-switch" aria-label="Map mode">
             <button
-              aria-label={
-                missionExpanded ? "Collapse mission" : "Expand mission"
-              }
-              onClick={() => setMissionExpanded(!missionExpanded)}
+              aria-pressed={strategyMode}
+              onClick={() => changeMap("strategy")}
             >
-              <ChevronRight size={15} />
+              <Building2 size={14} />
+              District management
+            </button>
+            <button
+              aria-pressed={!strategyMode}
+              onClick={() => changeMap("founder")}
+            >
+              <Map size={14} />
+              Founder district
             </button>
           </div>
-          <h1>
-            {game.finished
-              ? "Look how far you’ve come."
-              : "Let’s build something real."}
-          </h1>
-          <p className="mission-intro">
-            A place to start. A problem to solve.
-            <br />A little courage can change everything.
-          </p>
-          <div className="active-mission">
-            <span className="quest-number">
-              {String(Math.min(complete + 1, 8)).padStart(2, "0")}
-            </span>
-            <div>
-              <small>YOUR NEXT MILESTONE</small>
-              <strong>
-                {currentMission?.title || "A business with a future"}
-              </strong>
-            </div>
-          </div>
-          <button
-            className="game-primary-action"
-            disabled={!!game.pendingEvent}
-            onClick={() =>
-              game.finished
-                ? open("assessment")
-                : !game.actionsLeft
-                  ? open("endweek")
-                  : open("action", { actionId })
-            }
-          >
-            {game.finished
-              ? "See your founder reflection"
-              : !game.actionsLeft
-                ? "See your progress"
-                : game.week === 1 && game.actionsLeft === 2
-                  ? "Make your first move"
-                  : "Make your next move"}
-            <ArrowUpRight size={17} />
-          </button>
-          <button className="mission-progress" onClick={() => go("journey")}>
-            <Progress
-              value={(complete / 8) * 100}
-              label="Milestones completed"
+        )}
+        {strategyMode && (
+          <StrategyDistrict
+            game={game}
+            phase={phase}
+            active={page === "dashboard" && !modalOpen}
+            open={open}
+            navigate={navigate}
+            onManage={onManage}
+          />
+        )}
+        {!strategyMode && (
+          <>
+            <GameWorld
+              active={page === "dashboard" && !modalOpen}
+              game={game}
+              phase={phase}
+              selected={selected}
+              onSelect={(id) => {
+                setSelected(id);
+                if (window.matchMedia("(max-width:760px)").matches)
+                  setLocationOpen(true);
+              }}
             />
-            <span>
-              {complete} / 8 milestones <ArrowRight size={12} />
-            </span>
-          </button>
-          <button
-            className="mobile-all-missions"
-            onClick={() => open("allactions")}
-          >
-            Explore all experiments <ArrowRight size={12} />
-          </button>
-        </aside>
-
-        <aside
-          className={`location-console ${locationOpen ? "mobile-open" : ""}`}
-          aria-label="Location missions"
-        >
-          <button
-            className="close-location"
-            aria-label="Close location"
-            onClick={() => setLocationOpen(false)}
-          >
-            <Icon name="X" size={17} />
-          </button>
-          <div className="location-console-top">
-            <span className="live-dot" /> LOCATION {location.marker}
-            <span className="location-coordinates">
-              {location.x} · {location.y}
-            </span>
-          </div>
-          <span className="location-category">{location.category}</span>
-          <h2>
-            {location.name}
-            <span>↗</span>
-          </h2>
-          <p>{location.description}</p>
-          <div className="action-slots">
-            <span>THIS WEEK'S CAPACITY</span>
-            <div>
-              {[0, 1].map((index) => (
-                <span
-                  key={index}
-                  className={
-                    index < game.actionsLeft ? "slot-open" : "slot-used"
-                  }
-                >
-                  {index < game.actionsLeft ? (
-                    <Circle size={12} />
-                  ) : (
-                    <Check size={12} />
-                  )}
-                </span>
-              ))}
-              <strong>{game.actionsLeft} actions left</strong>
+            <div className="world-chapter-stamp" aria-hidden="true">
+              <span>EXPLORE. EXPERIMENT. EVOLVE.</span>
+              <i />
+              <span>YOUR NEXT CHAPTER IS UNWRITTEN.</span>
             </div>
-          </div>
-          <div className="location-action-list">
-            {selected === "civic" && (
-              <button
-                className="location-action civic-action"
-                onClick={() => go("policy")}
-              >
-                <span className="mission-action-icon">
-                  <Landmark size={20} />
-                </span>
+
+            <aside
+              className={`mission-control ${missionExpanded ? "is-expanded" : ""}`}
+              aria-label="Current mission"
+            >
+              <div className="mission-eyebrow">
                 <span>
-                  <strong>Country, law & public support</strong>
-                  <small>Obligations · taxes · grant opportunities</small>
+                  <Flag size={13} /> YOUR STORY, IN MOTION
                 </span>
-                <ArrowUpRight size={16} />
-              </button>
-            )}
-            {topActions.map((action) => (
+                <button
+                  aria-label={
+                    missionExpanded ? "Collapse mission" : "Expand mission"
+                  }
+                  onClick={() => setMissionExpanded(!missionExpanded)}
+                >
+                  <ChevronRight size={15} />
+                </button>
+              </div>
+              <h1>
+                {game.finished
+                  ? "Look how far you’ve come."
+                  : "Let’s build something real."}
+              </h1>
+              <p className="mission-intro">
+                A place to start. A problem to solve.
+                <br />A little courage can change everything.
+              </p>
+              <div className="active-mission">
+                <span className="quest-number">
+                  {String(Math.min(complete + 1, 8)).padStart(2, "0")}
+                </span>
+                <div>
+                  <small>YOUR NEXT MILESTONE</small>
+                  <strong>
+                    {currentMission?.title || "A business with a future"}
+                  </strong>
+                </div>
+              </div>
               <button
-                key={action.id}
-                className={`location-action ${game.weekActions.includes(action.id) ? "action-is-done" : ""}`}
-                aria-label={action.title}
-                onClick={() => open("action", { actionId: action.id })}
+                className="game-primary-action"
+                disabled={!!game.pendingEvent}
+                onClick={() =>
+                  game.finished
+                    ? open("assessment")
+                    : !game.actionsLeft
+                      ? open("endweek")
+                      : open("action", { actionId })
+                }
               >
-                <span className="mission-action-icon">
-                  <Icon
-                    name={
-                      game.weekActions.includes(action.id)
-                        ? "Check"
-                        : action.icon
-                    }
-                    size={20}
-                  />
-                </span>
-                <span>
-                  <strong>{action.title}</strong>
-                  <small>
-                    {actionAvailability(game, action) ||
-                      `${money(Math.min(...action.options.map((option) => option.cost)))}+ · 1 action`}
-                  </small>
-                </span>
-                <ArrowUpRight size={16} />
+                {game.finished
+                  ? "See your founder reflection"
+                  : !game.actionsLeft
+                    ? "See your progress"
+                    : game.week === 1 && game.actionsLeft === 2
+                      ? "Make your first move"
+                      : "Make your next move"}
+                <ArrowUpRight size={17} />
               </button>
-            ))}
-          </div>
-          <button
-            className="all-missions-link"
-            onClick={() => open("allactions")}
-          >
-            Explore all experiments
-            <ArrowRight size={15} />
-          </button>
-          <div className="console-footnote">
-            <ShieldCheck size={12} />
-            <span>Every choice leaves a mark.</span>
-            <span className="console-dot" />
-          </div>
-        </aside>
+              <button
+                className="mission-progress"
+                onClick={() => go("journey")}
+              >
+                <Progress
+                  value={(complete / 8) * 100}
+                  label="Milestones completed"
+                />
+                <span>
+                  {complete} / 8 milestones <ArrowRight size={12} />
+                </span>
+              </button>
+              <button
+                className="mobile-all-missions"
+                onClick={() => open("allactions")}
+              >
+                Explore all experiments <ArrowRight size={12} />
+              </button>
+            </aside>
+
+            <aside
+              className={`location-console ${locationOpen ? "mobile-open" : ""}`}
+              aria-label="Location missions"
+            >
+              <button
+                className="close-location"
+                aria-label="Close location"
+                onClick={() => setLocationOpen(false)}
+              >
+                <Icon name="X" size={17} />
+              </button>
+              <div className="location-console-top">
+                <span className="live-dot" /> LOCATION {location.marker}
+                <span className="location-coordinates">
+                  {location.x} · {location.y}
+                </span>
+              </div>
+              <span className="location-category">{location.category}</span>
+              <h2>
+                {location.name}
+                <span>↗</span>
+              </h2>
+              <p>{location.description}</p>
+              <div className="action-slots">
+                <span>THIS WEEK'S CAPACITY</span>
+                <div>
+                  {[0, 1].map((index) => (
+                    <span
+                      key={index}
+                      className={
+                        index < game.actionsLeft ? "slot-open" : "slot-used"
+                      }
+                    >
+                      {index < game.actionsLeft ? (
+                        <Circle size={12} />
+                      ) : (
+                        <Check size={12} />
+                      )}
+                    </span>
+                  ))}
+                  <strong>{game.actionsLeft} actions left</strong>
+                </div>
+              </div>
+              <div className="location-action-list">
+                {selected === "civic" && (
+                  <button
+                    className="location-action civic-action"
+                    onClick={() => go("policy")}
+                  >
+                    <span className="mission-action-icon">
+                      <Landmark size={20} />
+                    </span>
+                    <span>
+                      <strong>Country, law & public support</strong>
+                      <small>Obligations · taxes · grant opportunities</small>
+                    </span>
+                    <ArrowUpRight size={16} />
+                  </button>
+                )}
+                {topActions.map((action) => (
+                  <button
+                    key={action.id}
+                    className={`location-action ${game.weekActions.includes(action.id) ? "action-is-done" : ""}`}
+                    aria-label={action.title}
+                    onClick={() => open("action", { actionId: action.id })}
+                  >
+                    <span className="mission-action-icon">
+                      <Icon
+                        name={
+                          game.weekActions.includes(action.id)
+                            ? "Check"
+                            : action.icon
+                        }
+                        size={20}
+                      />
+                    </span>
+                    <span>
+                      <strong>{action.title}</strong>
+                      <small>
+                        {actionAvailability(game, action) ||
+                          `${money(Math.min(...action.options.map((option) => option.cost)))}+ · 1 action`}
+                      </small>
+                    </span>
+                    <ArrowUpRight size={16} />
+                  </button>
+                ))}
+              </div>
+              <button
+                className="all-missions-link"
+                onClick={() => open("allactions")}
+              >
+                Explore all experiments
+                <ArrowRight size={15} />
+              </button>
+              <div className="console-footnote">
+                <ShieldCheck size={12} />
+                <span>Every choice leaves a mark.</span>
+                <span className="console-dot" />
+              </div>
+            </aside>
+          </>
+        )}
         {game.pendingEvent && (
           <button
             className="founder-transmission"

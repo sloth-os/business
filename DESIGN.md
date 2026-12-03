@@ -1,5 +1,11 @@
 # Foundry: an immersive entrepreneurship strategy game
 
+## Version 2: SLG / SIM district
+
+The default experience is now a persistent, buildable business district with three management orders plus two founder actions each week. Phaser renders nine plots, facilities, construction stages, people and traffic. Staff allocation, stock procurement, weighted-average inventory, lead times, spoilage, positioning, responsive rivals and dated contracts now determine what the venture can deliver. The existing country, tax and subsidy systems remain connected to the same treasury.
+
+Read [RESEARCH-SLG.md](RESEARCH-SLG.md) for the current research, complete rule specification, weekly resolution order, UI design, model boundaries and verification. Its district rules extend the core model below; its inventory, service, staffing and market rules take precedence over earlier simplified assumptions.
+
 ## Current game architecture
 
 The campaign is presented as a playable isometric district, rendered by **Phaser 3**. The market, product studio, city hall, capital house and harbor lead to meaningful decisions. Camera dragging, zoom, location hit testing, render-loop animation and decision feedback use the game engine. React supplies keyboard-accessible HUD controls, financial dossiers, research guides and decision dialogs. Original SVG level artwork is rasterized into an engine texture and changes with day/night, launch status and product development. Sound is explicitly opt-in, and motion preferences are respected.
@@ -31,7 +37,7 @@ Legacy saves are migrated prospectively: historic cash, ownership, actions, note
 
 ## Verification and deployment
 
-The unit suites cover 79 cases, including fifteen complete country/venture combinations and the prior capital-path cases. Browser suites cover the engine-driven world, mobile controls, country selection, real decisions, a complete twelve-week playthrough, concept checks, notes, downloads and accessibility. The production PWA suite checks repository-path scoping, all local font caches, network-disabled reloads, reopening, gameplay and learning. Phaser is cached with the app. GitHub Actions tests before deploying to Pages with the correct site base.
+The core and country unit suites cover 79 cases, including fifteen complete country/venture combinations and the prior capital-path cases. The district suite adds construction, supply, labor, contracts and a viable fresh-start campaign. Browser suites cover the engine-driven world, mobile controls, country selection, real decisions, a complete twelve-week playthrough, concept checks, notes, downloads and accessibility. The production PWA suite checks repository-path scoping, all local font caches, network-disabled reloads, reopening, gameplay and learning. Phaser is cached with the app. GitHub Actions tests before deploying to Pages with the correct site base.
 
 The following sections preserve the original curriculum and core model rationale. Where the original simplified economic explanation omits tax or public support, the current country-system rules above and the in-app country briefing take precedence.
 

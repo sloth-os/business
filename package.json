@@ -1,13 +1,13 @@
 {
   "name": "foundry-entrepreneurship-lab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
-    "test": "node --test tests/engine.test.js tests/country.test.js",
+    "test": "node --test tests/engine.test.js tests/country.test.js tests/simulation.test.js",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "test:pwa": "playwright test --config playwright.pwa.config.js",

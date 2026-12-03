@@ -2,7 +2,7 @@
 
 **Build a business. Learn by doing.**
 
-Foundry is an immersive, single-player entrepreneurship strategy game built with **Phaser 3 and React**. Explore an original isometric founder’s district, choose a country and venture, start with $25,000, and make two consequential decisions each week of a twelve-week campaign. The world is playable; financial dossiers and field guides are available when you need them.
+Foundry is a **turn-based SLG / business SIM** built with **Phaser 3 and React**. Build an isometric district, assign people, procure stock, compete for customers and fulfill dated trade contracts. Start with $25,000 and two founders in one of five countries. Each week you have **three management orders and two founder actions**; every commitment shares the same treasury. [Play the published game](https://sloth-os.github.io/business/).
 
 ## Run it
 
@@ -18,7 +18,7 @@ The development server listens on **0.0.0.0:3000**. In the managed Cloud workspa
 ```sh
 npm run build       # Create dist/ for static hosting
 npm run preview     # Serve the production build on port 3000
-npm test            # 79 simulation, country, tax, subsidy, and accounting tests
+npm test            # Simulation, country, tax, subsidy, and accounting tests
 npm run test:e2e    # Browser gameplay and learning workflows
 npm run test:pwa    # Production subpath, install manifest, and real offline play
 npm run icons       # Regenerate committed PWA icons from public/icons/icon.svg
@@ -56,6 +56,14 @@ PWA caching is enabled for production builds only, keeping development free of s
 
 ## What you can play
 
+- **A buildable SLG district:** nine persistent plots, six facility types including HQ, multiweek construction, upgrades, upkeep and adjacency bonuses.
+- **Workforce management:** two founders, up to eight employees, production/sales/research/care assignments, recurring payroll and employment obligations.
+- **A working supply chain:** storage, labor and dispatch constraints; three suppliers; lead times, input VAT, prepaid purchases, weighted-average inventory and produce spoilage.
+- **Competitive strategy:** seasonal demand, three market positions and two rivals that respond to acquisition, relative quality and positioning.
+- **Trade contracts:** two-week deadlines, quality requirements, competing claims on capacity, delivery revenue and shortfall charges.
+- **A planning calendar and live forecast:** upcoming facilities, deliveries, tax checkpoints and contracts; weekly reports name the limiting factor and reconcile stock with cash.
+- **Five district objectives and a strategy manual:** systemic business lessons, operating rules, research references and a separate district debrief.
+
 - **Three ventures:** Morrow, a rescued-produce subscription; Taskbird, software for independent creatives; and Loop Goods, reusable household essentials. Their starting prices and delivery costs differ.
 - **A Phaser game world:** camera panning and zoom, interactive districts, day/night lighting, optional ambient audio, fullscreen mode, animated decision feedback, and keyboard navigation.
 - **Five country scenarios:** United States, United Kingdom, Germany, Singapore, and Türkiye. Each has official-source briefings and distinct teaching assumptions for company tax, VAT/GST, compliance, and public support.
@@ -83,15 +91,15 @@ The game models selected obligations, not every legal or tax rule. Primary-sourc
 
 ## Game controls
 
-Drag the world to explore; use the camera controls or mouse wheel to zoom. Visit a landmark to see its decisions. The HUD dock opens objectives, the business blueprint, city hall, journal, and codex. Keyboard shortcuts: **H** world, **M** objectives, **B** blueprint, **L** city hall, **J** journal, **C** codex, **?** help. Shortcuts pause while typing or making a modal decision. Sound is off until enabled. Reduced-motion preferences are respected.
+Drag the world to explore; use the camera controls or mouse wheel to zoom. Select a plot to build or upgrade. Use **Build / Crew / Supply / Market / Contracts / Plan**, or keys **1–6**, to manage the district. **Escape** closes controls. Switch to **Founder district** to visit the original learning landmarks. The HUD dock opens objectives, the business blueprint, city hall, journal, and codex. Keyboard shortcuts: **H** world, **M** objectives, **B** blueprint, **L** city hall, **J** journal, **C** codex, **?** help. Shortcuts pause while typing or making a modal decision. Sound is off until enabled. Reduced-motion preferences are respected.
 
 ## The learning loop
 
-1. Inspect your current cash, customer insight, quality, trust, and team health.
+1. Inspect cash, customer evidence and the supply-chain constraint. Check construction, deliveries and deadlines in Plan.
 2. Choose a hypothesis and compare an experiment’s three approaches.
-3. Commit one of two weekly actions and read the result and underlying principle.
+3. Commit founder experiments and up to three management orders. Allocate people, build the relevant capacity, and order stock with lead time.
 4. Update your canvas or capture a reflection. Read the relevant field guide when useful.
-5. Close the week. Review customer changes, operating results, cash use, and financing separately.
+5. Close the week. Review fulfillment, missed promises, inventory, operating results, tax and cash separately. Buildings open, research advances and rivals adapt.
 6. Respond to any founder moment, then decide what the evidence suggests doing next.
 
 Reaching week twelve ends the season. Available cash of zero or less at a weekly close ends it earlier; protected tax reserves cannot fund experiments. Both outcomes produce a debrief. Running out of cash is an opportunity to inspect decisions, not a judgment of the learner.
@@ -102,12 +110,15 @@ The curriculum draws from **Strategyzer**, **Steve Blank**, **Eric Ries / The Le
 
 The simulation’s numerical parameters are fictional teaching choices. They are not fitted to those sources, real market data, or an estimated probability of startup success. The country source module adds official government and regulator references for five jurisdictions. All three ventures use a simplified weekly subscription model to make the connections legible. The in-app “How the simulation works” dialog documents the rules and their limits.
 
-See [DESIGN.md](./DESIGN.md) for the curriculum map, exact model, tradeoffs, source list, and facilitator prompts.
+See [RESEARCH-SLG.md](./RESEARCH-SLG.md) for the SLG/SIM research, design, exact rules and resolution order. See [DESIGN.md](./DESIGN.md) for the curriculum map, exact model, tradeoffs, source list, and facilitator prompts.
 
 ## Structure
 
 | File                                     | Responsibility                                                                                                                  |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `src/simulation.js`                      | District orders, construction, adjacency, staff, inventory, supply, contracts, rivals and save validation                       |
+| `src/components/StrategyWorld.jsx`       | Phaser city-builder scene with original procedural isometric art and accessible plot pins                                       |
+| `src/components/StrategyDistrict.jsx`    | Persistent forecast, six management panels, planning calendar and objectives                                                    |
 | `src/engine.js`                          | Pure state transitions, experiment definitions, events, accounting, save validation, milestones, quiz questions, and assessment |
 | `src/curriculum.js`                      | Eight research-backed lessons and eleven references                                                                             |
 | `src/components/GameWorld.jsx`           | Phaser scene, camera, hit areas, graphics feedback, responsive rendering, and accessible location pins                          |
@@ -123,6 +134,8 @@ See [DESIGN.md](./DESIGN.md) for the curriculum map, exact model, tradeoffs, sou
 | `src/components/GameModal.jsx`           | Experiment decisions, weekly reports, lessons, quizzes, onboarding, and final reflection                                        |
 | `src/components/ui.jsx`                  | Accessible dialog, focus management, icons, and shared components                                                               |
 | `src/components/VentureIllustration.jsx` | Original self-contained SVG campus illustration                                                                                 |
+| `tests/simulation.test.js`               | Stock and bank reconciliation, all fifteen country/venture seasons, construction, labor, contracts and fresh-start viability    |
+| `tests/strategy.spec.js`                 | Real plot building, assignments, deliveries, contracts, camera controls, mobile panels and accessibility                        |
 | `tests/engine.test.js`                   | Accounting, unlocks, lifecycle, save recovery, and nine complete venture/funding combinations                                   |
 | `tests/game.spec.js`                     | Browser interactions, a complete season, persistence, mobile layout, keyboard use, and export                                   |
 | `tests/pwa.spec.js`                      | Production manifest, scoped assets, offline reloads and gameplay, and local persistence                                         |
@@ -135,4 +148,4 @@ Browser checks exercise all five views, actual experiment execution, the full tw
 
 DM Sans and Manrope are included under the SIL Open Font License; their licenses are in `public/fonts/`. Interface icons come from Lucide.
 
-The original art is a two-dimensional isometric scene rendered by Phaser. The game engine provides its render loop, real camera transforms, pointer controls, location hit areas, tweens, and feedback. The full Phaser chunk is included in the production precache for offline play.
+The original art is two-dimensional isometric geometry rendered by Phaser. The default strategy scene uses engine graphics and game objects for lots, buildings, cranes, people and vehicles; the founder map uses the original illustrated district. The game engine provides its render loop, real camera transforms, pointer controls, location hit areas, tweens, and feedback. The full Phaser chunk is included in the production precache for offline play.

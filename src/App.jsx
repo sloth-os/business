@@ -11,6 +11,7 @@ import {
   resolveEvent,
   MAX_WEEKS,
 } from "./engine.js";
+import { manageDistrict } from "./simulation.js";
 import { Icon } from "./components/ui.jsx";
 import GameExperience from "./components/GameExperience.jsx";
 import CountryPolicy from "./components/CountryPolicy.jsx";
@@ -79,6 +80,16 @@ export default function App() {
       setGame(next.state);
       audio.cue();
       setModal({ type: "result", result: next.result });
+    } catch (error) {
+      setToast(error.message);
+    }
+  }
+  function runManagement(command) {
+    try {
+      const next = manageDistrict(game, command);
+      setGame(next.state);
+      audio.cue();
+      setToast(next.result.feedback);
     } catch (error) {
       setToast(error.message);
     }
@@ -165,14 +176,25 @@ export default function App() {
           note.body,
           "",
         ]),
+      ...(game.simulation
+        ? [
+            "## District operations",
+            `Inventory: ${game.simulation.inventory.units} units, USD ${game.simulation.inventory.value} at cost`,
+            `Delivered: ${game.simulation.totalFulfilled} units; missed: ${game.simulation.totalMissed}`,
+            ...game.simulation.contracts.map(
+              (c) => `${c.name}: ${c.status}, due week ${c.dueWeek}`,
+            ),
+            "",
+          ]
+        : []),
       "## Weekly finances",
-      "| Week | Net sales | Grants | Variable costs | Fixed costs | Experiments / events | Tax paid | Enforcement | Financing | Bank cash | Tax reserve | Available cash |",
-      "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+      "| Week | Net sales | Grants | Variable costs | Fixed costs | Experiments / events | Inventory cash adjustment | Contract charges | Tax paid | Enforcement | Financing | Bank cash | Tax reserve | Available cash |",
+      "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
       ...game.history
         .filter((h) => h.week > 0)
         .map(
           (h) =>
-            `| ${h.week} | ${h.revenue} | ${h.grantIncome || 0} | ${h.variableCosts} | ${h.fixedCosts} | ${h.experiments} | ${h.taxPaid || 0} | ${h.penalties || 0} | ${h.financing} | ${h.cash} | ${h.taxReserve || 0} | ${h.availableCash ?? h.cash} |`,
+            `| ${h.week} | ${h.revenue} | ${h.grantIncome || 0} | ${h.variableCosts} | ${h.fixedCosts} | ${h.experiments} | ${h.inventoryCashAdjustment || 0} | ${h.operatingCharges || 0} | ${h.taxPaid || 0} | ${h.penalties || 0} | ${h.financing} | ${h.cash} | ${h.taxReserve || 0} | ${h.availableCash ?? h.cash} |`,
         ),
     ];
     const blob = new Blob([lines.join("\n")], {
@@ -203,6 +225,7 @@ export default function App() {
         saveStatus={saveStatus}
         onEndWeek={() => open(game.finished ? "assessment" : "endweek")}
         audio={audio}
+        onManage={runManagement}
       >
         {page === "journey" && <Journey {...shared} />}
         {page === "canvas" && (

@@ -19,10 +19,10 @@ export default defineConfig(({ mode }) => {
         includeAssets: ["favicon.svg", "icons/apple-touch-icon.png"],
         manifest: {
           id: base,
-          name: "Foundry — Entrepreneurship Lab",
+          name: "Foundry — Business District SIM",
           short_name: "Foundry",
           description:
-            "Build a business. Learn by doing. A twelve-week entrepreneurship game you can play offline.",
+            "Build a district, manage a business. A turn-based entrepreneurship strategy and simulation game you can play offline.",
           lang: "en",
           start_url: base,
           scope: base,

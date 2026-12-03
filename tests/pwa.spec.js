@@ -343,11 +343,12 @@ test("a saved venture reloads and reopens in a new offline tab with real cached 
   const navigation = await reopened.goto(app.url);
   expect(navigation.fromServiceWorker()).toBe(true);
   expect(await networkIsBlocked(reopened, app.url)).toBe(true);
-  await expect(reopened.locator(".world-arena")).toHaveAttribute(
-    "data-engine-ready",
-    "true",
-    { timeout: 30000 },
-  );
+  await expect(
+    reopened.getByRole("region", {
+      name: "Entrepreneurship game world",
+      exact: true,
+    }),
+  ).toHaveAttribute("data-engine-ready", "true", { timeout: 30000 });
   await expect(
     reopened.locator('canvas[aria-label="Foundry interactive district"]'),
   ).toBeVisible();
@@ -480,6 +481,17 @@ test("lessons, quizzes, notes, exports, experiments and week closing all work of
       fit: 24,
       actionsLeft: 1,
     });
+  await page.getByRole("button", { name: "Build", exact: true }).click();
+  await page
+    .getByRole("complementary", { name: "District inspector", exact: true })
+    .getByRole("button", { name: /Build Supply depot/ })
+    .click();
+  expect(
+    (await readState(page)).simulation.buildings.find((b) => b.plotId === "P1"),
+  ).toMatchObject({ type: "warehouse", readyWeek: 2 });
+  await page
+    .getByRole("button", { name: "Close district controls", exact: true })
+    .click();
   await page.getByRole("button", { name: "End week", exact: true }).click();
   await dialog(page)
     .getByRole("button", { name: /^Close week 1$/ })
@@ -491,11 +503,11 @@ test("lessons, quizzes, notes, exports, experiments and week closing all work of
     .getByRole("button", { name: "On to the next chapter", exact: true })
     .click();
   const saved = await readState(page);
-  expect(saved).toMatchObject({ week: 2, cash: 24150, actionsLeft: 2 });
+  expect(saved).toMatchObject({ week: 2, cash: 22985, actionsLeft: 2 });
   expect(saved.history.at(-1)).toMatchObject({
     week: 1,
-    experiments: 350,
-    fixedCosts: 500,
+    experiments: 1450,
+    fixedCosts: 565,
   });
   await page.getByRole("button", { name: "Field notes", exact: true }).click();
   const downloadPromise = page.waitForEvent("download");
@@ -514,7 +526,7 @@ test("lessons, quizzes, notes, exports, experiments and week closing all work of
     "I will validate demand before giving up ownership.",
     "Five focused conversations",
     "## Weekly finances",
-    "24150",
+    "22985",
   ]) {
     expect(contents).toContain(expected);
   }

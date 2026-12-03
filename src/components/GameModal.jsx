@@ -19,6 +19,7 @@ import {
   availableCash,
   taxReserve,
 } from "../engine.js";
+import { districtObjectives } from "../simulation.js";
 import { lessons } from "../curriculum.js";
 import { Modal, Icon, Pill, Progress, Brand } from "./ui.jsx";
 import { ExperimentGrid } from "./Views.jsx";
@@ -38,14 +39,20 @@ export default function GameModal(props) {
     note: "Write a field note",
     assessment: "Your founder reflection",
     model: "How the simulation works",
+    strategyguide: "District field manual",
   };
   return (
     <Modal
       onClose={onClose}
       label={labels[modal.type] || "Foundry"}
-      wide={["allactions", "lesson", "assessment", "model", "newgame"].includes(
-        modal.type,
-      )}
+      wide={[
+        "allactions",
+        "lesson",
+        "assessment",
+        "model",
+        "newgame",
+        "strategyguide",
+      ].includes(modal.type)}
     >
       <ModalContents
         key={`${modal.type}-${modal.actionId || modal.lessonId || ""}`}
@@ -152,6 +159,24 @@ function ModalContents(props) {
   if (modal.type === "welcome")
     return (
       <>
+        {game.simulation && (
+          <section className="sim-report-summary">
+            <h3>Your district is a living system.</h3>
+            <p>
+              Each week you have 3 management orders and 2 founder actions.
+              Select a plot to build; assign your crew, order stock ahead of
+              time, then close the week to resolve operations. Depot–studio and
+              depot–dispatch neighbors add capacity. Research and prepare legal
+              files before launching. Subscribers take priority over trade
+              contracts.
+            </p>
+            <p>
+              You begin with two founders, one studio and 60 endowed supply
+              units. Produce loses 8% of remaining stock each week. Switch to
+              Founder district to explore the original learning locations.
+            </p>
+          </section>
+        )}
         <div className="welcome-brand">
           <Brand />
         </div>
@@ -261,6 +286,17 @@ function ModalContents(props) {
             </span>
           </div>
         )}
+        {game.simulation?.points > 0 && (
+          <div className="gentle-warning">
+            <Icon name="Clock3" size={19} />
+            <span>
+              {game.simulation.points} unused management{" "}
+              {game.simulation.points === 1 ? "order" : "orders"} will expire.
+              Construction and deliveries keep their scheduled dates.
+            </span>
+          </div>
+        )}
+        {preview.operations && <OperationsSummary report={preview} />}
         <div className="week-preview">
           <h3>At this week’s close</h3>
           <FinanceLine
@@ -275,6 +311,12 @@ function ModalContents(props) {
             label="Fixed operating costs"
             value={`−${money(preview.fixedCosts)}`}
           />
+          {preview.operatingCharges > 0 && (
+            <FinanceLine
+              label="Trade contract shortfall charges"
+              value={`−${money(preview.operatingCharges)}`}
+            />
+          )}
           <FinanceLine
             label="Operating profit / loss"
             value={money(preview.profit)}
@@ -340,6 +382,7 @@ function ModalContents(props) {
             ? `${r.newCustomers} people joined, ${r.churned} left, and ${r.customers} customers are now part of your story.`
             : "You’re laying the groundwork. Revenue starts once you launch; discovery and building are investments in what comes next."}
         </p>
+        {r.operations && <OperationsSummary report={r} />}
         <div className="report-hero">
           <span>Cash at the end of the week</span>
           <strong>{money(r.cash)}</strong>
@@ -350,7 +393,10 @@ function ModalContents(props) {
           </small>
         </div>
         <div className="finance-list report-finances">
-          <FinanceLine label="Subscription revenue" value={money(r.revenue)} />
+          <FinanceLine
+            label="Net customer & contract sales"
+            value={money(r.revenue)}
+          />
           <FinanceLine
             label="Variable delivery costs"
             value={`−${money(r.variableCosts)}`}
@@ -359,15 +405,27 @@ function ModalContents(props) {
             label="Fixed operating costs"
             value={`−${money(r.fixedCosts)}`}
           />
+          {r.operatingCharges > 0 && (
+            <FinanceLine
+              label="Trade contract shortfall charges"
+              value={`−${money(r.operatingCharges)}`}
+            />
+          )}
           <FinanceLine
             label="Operating profit / loss"
             value={money(r.profit)}
             strong
           />
           <FinanceLine
-            label="Experiment / event cash use"
+            label="Experiments / construction / recruitment"
             value={money(r.experiments)}
           />
+          {r.operations && (
+            <FinanceLine
+              label="Inventory cash adjustment (COGS less purchases)"
+              value={money(r.inventoryCashAdjustment)}
+            />
+          )}
           <FinanceLine label="Financing received" value={money(r.financing)} />
           <FinanceLine
             label="Conditional public support"
@@ -431,9 +489,155 @@ function ModalContents(props) {
         navigate={navigate}
       />
     );
+  if (modal.type === "strategyguide")
+    return (
+      <>
+        <div className="eyebrow">THE ART OF THE WHOLE SYSTEM</div>
+        <h2 className="modal-title">A founder's strategy field manual.</h2>
+        <p className="modal-intro">
+          A turn-based business simulation: commit orders, let a week resolve,
+          read the evidence, and adapt. Your founder experiments and operating
+          district share one treasury.
+        </p>
+        <div className="model-grid">
+          {[
+            [
+              "01",
+              "Find the constraint",
+              "Output is limited by the smallest of product capacity, staffed production, dispatch, available stock and demand. A bigger studio cannot fix an empty depot. Follow the limiting-factor readout, then inspect its inputs.",
+            ],
+            [
+              "02",
+              "Commit with lead time",
+              "A studio takes one week to open; a lab takes two. Local stock takes one week; wholesale takes two and costs 22% less. Express supply is available at this week's close for a 30% premium. Storage must cover stock and all outstanding orders.",
+            ],
+            [
+              "03",
+              "Allocate scarce people",
+              "The two founders can produce, research, sell or provide care. Recruitment uses $250 now and $180 in wages each week. Each production person supports 34 units. Unassigned employees still receive wages; hiring creates country-specific employment obligations.",
+            ],
+            [
+              "04",
+              "Design the neighborhood",
+              "A depot beside a studio adds eight production slots. Beside dispatch it adds ten delivery slots. A staffed market house beside a studio gains two extra demand. Only plots sharing an edge are neighbors. Build costs are immediately expensed in this teaching model.",
+            ],
+            [
+              "05",
+              "Protect working capital",
+              "Ordering consumes cash and creates an inventory asset. Sold units become cost of goods sold at weighted-average cost. Produce loses 8% of remaining stock at close, rounded down. Software uses prepaid service credits, without spoilage. Input VAT is modeled at purchase; credit and income-tax settlements follow the country scenario.",
+            ],
+            [
+              "06",
+              "Compete and keep promises",
+              "Seasonality, rival pressure and your position affect demand. Rivals react deterministically to your quality, acquisitions and positioning. Trade contracts have no advance payment. Subscribers are served first; each undelivered contract unit costs $2 at the deadline. Repeated growth can consume the spare capacity you promised.",
+            ],
+          ].map(([n, title, text]) => (
+            <section key={n}>
+              <div className="eyebrow">FIELD NOTE {n}</div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </section>
+          ))}
+        </div>
+        <section className="sim-report-summary">
+          <h3>A useful first experiment</h3>
+          <p>
+            Start with a customer interview and a small prototype. Commission a
+            depot on P1 beside the existing studio. Compare the forecast before
+            and after it opens. Prepare launch and privacy files, then launch.
+            Order before stock runs out; hire only when you can name the
+            bottleneck. In Plan, inspect what arrives before a contract falls
+            due.
+          </p>
+          <p>
+            Keys 1–6 open Build, Crew, Supply, Market, Contracts and Plan. Drag
+            the world to pan; scroll or use +/− to zoom. Escape closes district
+            controls. The season resolves only when you close a week.
+          </p>
+        </section>
+        <div className="lesson-sources">
+          <span className="small-eyebrow">DESIGN & OPERATIONS REFERENCES</span>
+          <p>
+            <a
+              href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Hunicke, LeBlanc & Zubek: MDA framework
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://factorio.com/blog/post/fff-249"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Factorio: consistent tools and blueprints
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://www.capitalismlab.com/product/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Capitalism Lab: expertise and competitors
+            </a>
+          </p>
+          <p>
+            <a
+              href="https://ocw.mit.edu/courses/15-760a-operations-management-spring-2002/pages/lecture-notes/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              MIT Sloan: operations, inventory and constraints
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://theleanstartup.com/principles"
+              target="_blank"
+              rel="noreferrer"
+            >
+              The Lean Startup: build–measure–learn
+            </a>
+          </p>
+          <p>
+            These sources inform the design. Numerical rules, city artwork,
+            rival behavior and scenarios are original teaching choices.
+          </p>
+        </div>
+        <div className="modal-actions">
+          <span className="fine-print">
+            Five district objectives · twelve-week season
+          </span>
+          <button className="button button-dark" onClick={onClose}>
+            Back to the district
+            <Icon name="ArrowRight" size={16} />
+          </button>
+        </div>
+      </>
+    );
   if (modal.type === "model")
     return (
       <>
+        {game.simulation && (
+          <section className="sim-report-summary">
+            <h3>District rules extend the founder model.</h3>
+            <p>
+              Capacity is also limited by assigned people, facilities, stock and
+              dispatch. Subscribers are billed only when served. Staff research
+              improves quality and insight at close; care changes churn. Market
+              position, seasonality and rivals modify demand. Contract
+              deliveries add customer sales; shortfalls incur charges. Stock
+              purchases use cash before COGS becomes an expense.
+            </p>
+            <button
+              className="text-button"
+              onClick={() => open("strategyguide")}
+            >
+              Read the full district field manual{" "}
+              <Icon name="ArrowUpRight" size={15} />
+            </button>
+          </section>
+        )}
         <div className="eyebrow">A LOOK UNDER THE HOOD</div>
         <h2 className="modal-title">A small world. Connected decisions.</h2>
         <p className="modal-intro">
@@ -490,10 +694,10 @@ function ModalContents(props) {
               applied to existing customers and rounded.
             </p>
             <p>
-              New customers join after churn. Active customers pay for the
-              closed week when the launch/safety file permits trading. This
-              simple timing convention omits trials, partial periods, and
-              refunds.
+              New customers join after churn. Served customers pay for the
+              closed week when the launch/safety file permits trading. The
+              district also limits billing by stock and service capacity. The
+              model omits trials, partial periods and refunds.
             </p>
           </section>
           <section>
@@ -587,6 +791,52 @@ function ModalContents(props) {
       </>
     );
   return null;
+}
+
+function OperationsSummary({ report }) {
+  const o = report.operations;
+  return (
+    <section
+      className="sim-report-summary"
+      aria-label="District operations report"
+    >
+      <h3>District operations · week {report.week}</h3>
+      <p>
+        {o.served} subscribers fulfilled · {o.unserved} missed ·{" "}
+        {o.contractUnits} contract units
+      </p>
+      <FinanceLine
+        label="Production / dispatch limit"
+        value={`${o.capacity} units`}
+      />
+      <FinanceLine
+        label="Purchases paid this week, before input tax"
+        value={money(o.procurement)}
+      />
+      <FinanceLine
+        label="Closing stock / inventory value"
+        value={`${o.inventory.units} units · ${money(o.inventory.value)}`}
+      />
+      {(o.spoiled > 0 || o.overflow > 0) && (
+        <FinanceLine
+          label="Spoilage / storage overflow"
+          value={`${o.spoiled} / ${o.overflow} units`}
+        />
+      )}
+      <p>
+        Limiting factor: <strong>{o.bottleneck}</strong>.{" "}
+        {o.arrivals.length
+          ? `${o.arrivals.reduce((n, a) => n + a.quantity, 0)} supply units arrive this week.`
+          : "No supply arrivals this week."}
+      </p>
+      {o.contractResults.map((c) => (
+        <p key={c.id}>
+          {c.name}: {c.delivered} / {c.quantity} delivered, {money(c.penalty)}{" "}
+          shortfall charge.
+        </p>
+      ))}
+    </section>
+  );
 }
 
 function FinanceLine({ label, value, strong = false }) {
@@ -1124,6 +1374,25 @@ function AssessmentDialog({ game, open, onExport, onClose, navigate }) {
           <span>Concepts checked</span>
         </div>
       </div>
+      {game.simulation && (
+        <section className="sim-report-summary">
+          <h3>
+            Your district legacy ·{" "}
+            {districtObjectives(game).filter((o) => o.complete).length} / 5
+            objectives
+          </h3>
+          {districtObjectives(game).map((o) => (
+            <p key={o.name}>
+              {o.complete ? "✓" : "○"} {o.name}: {o.detail}
+            </p>
+          ))}
+          <p>
+            {game.simulation.totalFulfilled} units delivered ·{" "}
+            {game.simulation.totalMissed} subscriber promises missed ·{" "}
+            {money(game.simulation.inventory.value)} inventory still on hand.
+          </p>
+        </section>
+      )}
       <div className="assessment-columns">
         <section>
           <h3>The business you built</h3>

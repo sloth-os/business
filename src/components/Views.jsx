@@ -459,7 +459,9 @@ export function Canvas({ game, open, onEdit }) {
               Every closed week, reconciled. Bank cash includes customer
               receipts, grant income and equity financing, less delivery,
               operating, experiment, enforcement and tax payments. Available
-              cash also protects unpaid tax reserves.
+              cash also protects unpaid tax reserves.{" "}
+              {game.simulation &&
+                "Inventory cash adjustment adds back goods expensed and subtracts purchases paid, so stock is never charged twice. Construction and recruitment are expensed in this simplified model."}
             </p>
             <div className="table-scroll">
               <table>
@@ -472,6 +474,12 @@ export function Canvas({ game, open, onEdit }) {
                     <th>Enforcement</th>
                     <th>Variable</th>
                     <th>Fixed</th>
+                    {game.simulation && (
+                      <>
+                        <th>Trade charges</th>
+                        <th>Inventory cash adjustment</th>
+                      </>
+                    )}
                     <th>Experiments / events</th>
                     <th>Financing</th>
                     <th>Bank cash</th>
@@ -482,7 +490,10 @@ export function Canvas({ game, open, onEdit }) {
                 <tbody>
                   {game.history.length === 1 ? (
                     <tr>
-                      <td colSpan="12" className="table-empty">
+                      <td
+                        colSpan={game.simulation ? 14 : 12}
+                        className="table-empty"
+                      >
                         End your first week to begin the ledger.
                       </td>
                     </tr>
@@ -498,6 +509,12 @@ export function Canvas({ game, open, onEdit }) {
                           <td>{money(h.penalties || 0)}</td>
                           <td>{money(h.variableCosts)}</td>
                           <td>{money(h.fixedCosts)}</td>
+                          {game.simulation && (
+                            <>
+                              <td>{money(h.operatingCharges || 0)}</td>
+                              <td>{money(h.inventoryCashAdjustment || 0)}</td>
+                            </>
+                          )}
                           <td>{money(h.experiments)}</td>
                           <td>{money(h.financing)}</td>
                           <td>
