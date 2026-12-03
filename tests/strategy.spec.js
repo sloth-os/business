@@ -318,6 +318,10 @@ test("all strategy panels fit a phone and pass automated accessibility checks", 
       exact: true,
     }),
   ).toBeVisible();
+  await inspector(page)
+    .getByRole("button", { name: "View district objectives", exact: true })
+    .click();
+  await expect(inspector(page).locator(".sim-objective")).toHaveCount(5);
   await page.keyboard.press("Escape");
   await expect(inspector(page)).toHaveCount(0);
   await page.screenshot({

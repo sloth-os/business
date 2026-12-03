@@ -941,6 +941,14 @@ export default function StrategyDistrict({
                 </div>
                 <button
                   className="sim-text-button"
+                  onClick={() => setPanel("objectives")}
+                >
+                  <Flag size={15} />
+                  View district objectives
+                  <ArrowUpRight size={14} />
+                </button>
+                <button
+                  className="sim-text-button"
                   onClick={() => open("strategyguide")}
                 >
                   <BookOpen size={15} />
