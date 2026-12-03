@@ -1,0 +1,108 @@
+.pwa-availability {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #586e4c;
+}
+.pwa-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.pwa-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.8;
+}
+.pwa-install {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid #dce4d2;
+  border-radius: 5px;
+  background: #f0f4e7;
+  font-size: 11px;
+  color: #4f673f;
+  white-space: nowrap;
+}
+.pwa-install:hover {
+  background: #e7eeda;
+}
+.pwa-update {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-top: 16px;
+  border: 1px solid #d9e3cb;
+  border-radius: 8px;
+  background: #eef3e4;
+  color: #4b633d;
+}
+.pwa-update > div:nth-child(2) {
+  flex: 1;
+}
+.pwa-update strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.pwa-update p {
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 4px;
+  color: #627352;
+}
+.pwa-update-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 11px;
+}
+.pwa-update-actions > button:first-child {
+  color: #536b43;
+  padding: 8px 0;
+}
+.pwa-error {
+  margin-top: 12px;
+  color: #8d5f3b;
+  font-size: 11px;
+  line-height: 1.8;
+}
+@media (max-width: 700px) {
+  .pwa-status-row {
+    align-items: flex-start;
+  }
+  .pwa-status {
+    font-size: 11px;
+  }
+  .pwa-status > svg {
+    margin-top: 3px;
+  }
+  .pwa-install {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+  .pwa-update {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 17px;
+  }
+  .pwa-update > svg {
+    margin-top: 3px;
+  }
+  .pwa-update strong {
+    font-size: 13px;
+  }
+  .pwa-update p {
+    font-size: 12px;
+  }
+  .pwa-update-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .pwa-update .button {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,808 @@
+.country-banner {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  padding: 26px 30px;
+  border: 1px solid #dce3ca;
+  background: #edf1df;
+  border-radius: 10px;
+  margin: 0 0 23px;
+}
+.country-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 83px;
+  width: 83px;
+  border-radius: 50%;
+  background: #e0e8cd;
+  color: #566440;
+  border: 1px solid #cdd9b6;
+  flex-shrink: 0;
+}
+.country-emblem small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.country-banner > div:nth-child(2) {
+  flex: 1;
+}
+.country-banner h2 {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+  color: #4e663b;
+}
+.country-banner p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #556446;
+  margin-top: 8px;
+}
+.country-readiness {
+  width: 135px;
+  text-align: center;
+}
+.country-readiness > strong {
+  font-family: var(--heading);
+  font-size: 34px;
+  font-weight: 600;
+  color: #51663e;
+  display: block;
+  letter-spacing: -1px;
+}
+.country-readiness > strong > small {
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin-left: 2px;
+}
+.country-readiness > span {
+  font-size: 9px;
+  color: #536541;
+}
+.country-readiness > .progress-track {
+  margin-top: 11px;
+  background: #dbe4c7;
+  height: 4px;
+}
+.policy-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.policy-stat-grid > article {
+  border: 1px solid #e1e6d7;
+  border-radius: 7px;
+  background: #fffef7;
+  padding: 17px 19px;
+}
+.policy-stat-grid > article > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #556449;
+}
+.policy-stat-grid > article > span > svg {
+  color: #566447;
+}
+.policy-stat-grid > article > strong {
+  display: block;
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  color: #4c653b;
+  margin: 10px 0 8px;
+}
+.policy-stat-grid > article > small {
+  display: block;
+  font-size: 8px;
+  line-height: 1.7;
+  color: #57634a;
+}
+.policy-context {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-left: 3px solid #a8bb8a;
+  background: #eff3e5;
+  color: #516541;
+  padding: 15px 20px;
+  margin-bottom: 24px;
+  font-size: 11px;
+  line-height: 1.95;
+}
+.policy-context > svg {
+  margin-top: 4px;
+}
+.policy-context strong {
+  font-weight: 600;
+}
+.obligation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.obligation-card {
+  border: 1px solid #dfe5d3;
+  border-radius: 8px;
+  background: #fffef8;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+.obligation-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.obligation-symbol {
+  height: 43px;
+  width: 43px;
+  background: #edf2e2;
+  border: 1px solid #e1e9d2;
+  color: #546543;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.obligation-card h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.obligation-card > p {
+  font-size: 11px;
+  line-height: 1.95;
+  color: #556446;
+  margin-bottom: 20px;
+}
+.obligation-rule {
+  margin-top: auto;
+  font-size: 9px;
+  line-height: 1.8;
+  color: #576349;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+.obligation-card .button {
+  font-size: 10px;
+  justify-content: space-between;
+}
+.obligation-overdue {
+  border-color: #d5ac81;
+  background: #fcf6e9;
+}
+.obligation-overdue .obligation-symbol {
+  background: #f4e3c8;
+  color: #7d5830;
+  border-color: #ead4b0;
+}
+.policy-reflection {
+  margin-top: 25px;
+  border: 1px dashed #cdd8bc;
+  border-radius: 7px;
+  background: #f2f5e9;
+  padding: 19px 23px;
+  color: #51653f;
+}
+.policy-reflection strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.policy-reflection p {
+  font-size: 11px;
+  line-height: 1.95;
+  color: #566447;
+  margin-top: 7px;
+}
+.tax-rate-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px;
+}
+.tax-rate-cards h2 {
+  font-size: 21px;
+}
+.tax-rate-cards .small-eyebrow {
+  text-transform: uppercase;
+  font-size: 7px;
+  line-height: 1.8;
+}
+.tax-rate {
+  font-family: var(--heading);
+  font-size: 49px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  color: #53653f;
+  margin: 15px 0;
+}
+.tax-rate-cards p {
+  font-size: 12px;
+  color: #546543;
+  line-height: 1.95;
+  margin-bottom: 23px;
+}
+.country-policy dl {
+  margin: 0;
+}
+.country-policy dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e7ecdd;
+  padding: 11px 0;
+  font-size: 10px;
+  color: #566449;
+}
+.country-policy dt {
+  flex: 1;
+  line-height: 1.8;
+}
+.country-policy dd {
+  margin: 0;
+  font-weight: 500;
+  color: #4e663b;
+  text-align: right;
+  white-space: nowrap;
+}
+.tax-cash-explainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 25px;
+  border: 1px solid #dce5cd;
+  border-radius: 8px;
+  background: #edf2e1;
+  margin-top: 25px;
+}
+.tax-cash-explainer > span {
+  font-size: 10px;
+  text-align: center;
+  color: #526540;
+}
+.tax-cash-explainer strong {
+  display: block;
+  font-family: var(--heading);
+  font-size: 29px;
+  margin-top: 7px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+.tax-cash-explainer i {
+  font-size: 22px;
+  color: #59634b;
+  font-style: normal;
+}
+.grant-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px;
+}
+.grant-card {
+  border: 1px solid #dce4ce;
+  border-radius: 9px;
+  background: #fffef6;
+  padding: 26px;
+}
+.grant-card .small-eyebrow {
+  font-size: 7px;
+  color: #576446;
+}
+.grant-card h2 {
+  font-size: 23px;
+  margin: 10px 0 17px;
+  line-height: 1.5;
+}
+.grant-award {
+  font-family: var(--heading);
+  font-size: 40px;
+  color: #53653c;
+  font-weight: 600;
+  letter-spacing: -1px;
+  display: block;
+}
+.grant-award > small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin-left: 9px;
+  color: #546543;
+}
+.grant-card > p {
+  font-size: 12px;
+  line-height: 1.95;
+  color: #536541;
+  margin: 16px 0 22px;
+}
+.grant-card .button {
+  width: 100%;
+  margin-top: 18px;
+}
+.grant-status {
+  font-size: 10px;
+  line-height: 1.85;
+  color: #52653f;
+  background: #f0f4e7;
+  border: 1px solid #e3e9d6;
+  padding: 11px 13px;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+.grant-history {
+  margin-top: 25px;
+}
+.grant-history h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+.grant-history > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid #e6ebd9;
+  font-size: 11px;
+}
+.grant-history > div > span:first-child {
+  flex: 1;
+}
+.grant-history strong {
+  font-weight: 500;
+}
+.grant-history small {
+  display: block;
+  font-size: 9px;
+  color: #566445;
+  margin-top: 5px;
+}
+.country-briefing {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 29px;
+}
+.country-briefing > section > h2 {
+  font-size: 26px;
+  margin: 10px 0 25px;
+}
+.country-briefing article {
+  padding: 0 0 24px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid #dfe6d0;
+}
+.country-briefing article h3 {
+  font-size: 17px;
+  color: #4f683d;
+  margin-bottom: 10px;
+}
+.country-briefing article p {
+  font-size: 12px;
+  line-height: 2;
+  color: #526541;
+}
+.country-briefing article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 15px;
+}
+.country-briefing a {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  width: fit-content;
+  color: #50663b;
+  font-size: 10px;
+  line-height: 1.8;
+  text-decoration: none;
+}
+.country-briefing a:hover {
+  text-decoration: underline;
+}
+.model-assumptions {
+  padding: 24px 26px;
+  border: 1px solid #e4dbc0;
+  background: #f4eedc;
+  border-radius: 9px;
+  height: fit-content;
+  color: #6c5e39;
+}
+.model-assumptions .small-eyebrow {
+  color: #675f42;
+  font-size: 7px;
+}
+.model-assumptions h2 {
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 13px 0 23px;
+  color: #695f3d;
+}
+.model-assumptions p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 18px;
+  color: #695f40;
+}
+.model-assumptions p > span {
+  font-family: var(--heading);
+  font-size: 10px;
+  color: #6b5e3e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.country-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.country-choice {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  border: 1px solid #dfe6d2;
+  border-radius: 6px;
+  background: #fffef7;
+  padding: 13px 7px;
+  gap: 7px;
+  cursor: pointer;
+  text-align: center;
+}
+.country-choice.selected {
+  border-color: #a8bc89;
+  background: #eef4e2;
+}
+.country-choice > input {
+  accent-color: #789b59;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.country-choice:focus-within {
+  outline: 2px solid #a8bc89;
+  outline-offset: 2px;
+}
+.country-choice > span {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.country-choice strong {
+  font-size: 8px;
+  font-weight: 500;
+  color: #536540;
+  line-height: 1.5;
+}
+.country-choice small {
+  font-size: 7px;
+  color: #556443;
+  line-height: 1.7;
+}
+.country-selection-note {
+  font-size: 10px;
+  color: #536541;
+  line-height: 1.85;
+  margin: 12px 0 0;
+  padding: 12px 13px;
+  background: #f0f4e5;
+  border-radius: 5px;
+}
+.government-result-note {
+  padding: 14px 16px;
+  border: 1px solid #e4e0c7;
+  border-radius: 6px;
+  background: #f5f0df;
+  color: #6a5f3c;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+.government-result-note strong {
+  font-weight: 500;
+}
+.game-root .modal-wide:has(.country-selector) {
+  width: 840px;
+}
+@media (max-width: 1100px) {
+  .policy-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .obligation-grid {
+    grid-template-columns: 1fr;
+  }
+  .obligation-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 25px;
+  }
+  .obligation-card-top {
+    grid-column: 1/3;
+    margin-bottom: 13px;
+  }
+  .obligation-card > p {
+    grid-column: 1;
+    grid-row: 3/5;
+    max-width: 700px;
+    margin-bottom: 0;
+  }
+  .obligation-card h2 {
+    grid-column: 1;
+  }
+  .obligation-card .button {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: end;
+  }
+  .obligation-rule {
+    grid-column: 2;
+    grid-row: 3;
+    max-width: 160px;
+    font-size: 9px;
+    margin-top: 0;
+  }
+  .country-briefing {
+    grid-template-columns: 1fr;
+  }
+  .model-assumptions {
+    padding: 25px;
+  }
+  .country-briefing article p {
+    font-size: 13px;
+  }
+  .grant-card {
+    padding: 22px;
+  }
+  .grant-card h2 {
+    font-size: 21px;
+  }
+  .tax-cash-explainer {
+    gap: 15px;
+  }
+  .tax-cash-explainer strong {
+    font-size: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .country-banner {
+    padding: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .country-emblem {
+    width: 55px;
+    height: 55px;
+  }
+  .country-emblem > svg {
+    width: 26px;
+    height: 26px;
+  }
+  .country-emblem small {
+    font-size: 6px;
+    margin-top: 2px;
+  }
+  .country-banner h2 {
+    font-size: 22px;
+  }
+  .country-banner p {
+    font-size: 11px;
+    margin-top: 7px;
+  }
+  .country-readiness {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    justify-content: flex-start;
+    border-top: 1px solid #d8e2c4;
+    padding-top: 15px;
+    text-align: left;
+  }
+  .country-readiness > strong {
+    font-size: 26px;
+  }
+  .country-readiness > strong > small {
+    font-size: 12px;
+  }
+  .country-readiness > span {
+    font-size: 10px;
+    flex: 1;
+  }
+  .country-readiness > .progress-track {
+    margin: 0;
+    width: 75px;
+  }
+  .policy-stat-grid {
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  .policy-stat-grid > article {
+    padding: 15px;
+  }
+  .policy-stat-grid > article > span {
+    font-size: 9px;
+    gap: 6px;
+  }
+  .policy-stat-grid > article > span > svg {
+    width: 15px;
+  }
+  .policy-stat-grid > article > strong {
+    font-size: 25px;
+  }
+  .policy-stat-grid > article > small {
+    font-size: 9px;
+  }
+  .policy-tabs {
+    gap: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 0;
+    min-height: 40px;
+  }
+  .policy-tabs > button {
+    font-size: 10px;
+  }
+  .policy-context {
+    padding: 14px;
+    gap: 9px;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .policy-context > svg {
+    width: 18px;
+  }
+  .obligation-grid {
+    gap: 16px;
+  }
+  .obligation-card {
+    display: flex;
+    padding: 22px;
+  }
+  .obligation-card h2 {
+    font-size: 20px;
+  }
+  .obligation-card-top {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .obligation-card > p {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .obligation-rule {
+    font-size: 10px;
+    max-width: none;
+    margin: 0 0 18px;
+  }
+  .obligation-card .button {
+    font-size: 11px;
+    width: 100%;
+  }
+  .policy-reflection {
+    padding: 19px;
+  }
+  .policy-reflection strong {
+    font-size: 13px;
+  }
+  .policy-reflection p {
+    font-size: 12px;
+  }
+  .tax-rate-cards {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .tax-rate-cards h2 {
+    font-size: 23px;
+  }
+  .tax-rate {
+    font-size: 45px;
+  }
+  .country-policy dl > div {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .tax-rate-cards p {
+    font-size: 13px;
+  }
+  .tax-cash-explainer {
+    gap: 10px;
+    padding: 19px 13px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .tax-cash-explainer > span {
+    font-size: 8px;
+  }
+  .tax-cash-explainer strong {
+    font-size: 21px;
+  }
+  .tax-cash-explainer i {
+    font-size: 18px;
+  }
+  .grant-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .grant-card {
+    padding: 24px;
+  }
+  .grant-card h2 {
+    font-size: 24px;
+  }
+  .grant-card > p {
+    font-size: 13px;
+  }
+  .grant-card .small-eyebrow {
+    font-size: 7px;
+  }
+  .grant-award {
+    font-size: 41px;
+  }
+  .grant-status {
+    font-size: 11px;
+  }
+  .country-briefing > section > h2 {
+    font-size: 24px;
+  }
+  .country-briefing article h3 {
+    font-size: 18px;
+  }
+  .country-briefing article p {
+    font-size: 13px;
+  }
+  .country-briefing a {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+  .model-assumptions p {
+    font-size: 12px;
+  }
+  .model-assumptions h2 {
+    font-size: 24px;
+  }
+  .country-selector {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .country-choice {
+    padding: 14px 9px;
+  }
+  .country-choice strong {
+    font-size: 10px;
+  }
+  .country-choice small {
+    font-size: 8px;
+  }
+  .country-choice > span {
+    font-size: 25px;
+  }
+  .country-selection-note {
+    font-size: 11px;
+  }
+  .government-result-note {
+    font-size: 12px;
+  }
+  .grant-history > div {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .grant-history small {
+    font-size: 9px;
+  }
+  .country-policy .heading-actions .button {
+    font-size: 10px;
+  }
+}

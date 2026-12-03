@@ -1,0 +1,2274 @@
+@media (min-width: 1600px) {
+  .sidebar {
+    width: 255px;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+  .main-shell {
+    margin-left: 255px;
+  }
+  .main-content {
+    padding-top: 40px;
+  }
+  .topbar {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+  .hero-copy {
+    padding-top: 34px;
+    padding-bottom: 35px;
+  }
+  .venture-hero {
+    min-height: 325px;
+  }
+  .hero-copy h2 {
+    font-size: 47px;
+  }
+  .hero-copy > p {
+    font-size: 12px;
+    max-width: 370px;
+  }
+  .hero-illustration {
+    right: 0;
+    width: 51%;
+  }
+  .hero-illustration > svg {
+    height: 112%;
+    bottom: -5%;
+  }
+  .metrics-grid {
+    gap: 20px;
+  }
+  .metric-card {
+    padding: 20px 23px 16px;
+  }
+  .metric-footer > span {
+    font-size: 9px;
+    max-width: 160px;
+  }
+  .mini-chart {
+    width: 64px;
+  }
+  .mentor-card > p {
+    font-size: 12px;
+    max-width: 320px;
+  }
+  .mentor-card h2 {
+    max-width: 280px;
+    font-size: 29px;
+  }
+  .mentor-person {
+    margin-top: 25px;
+    margin-bottom: 22px;
+  }
+  .panel {
+    padding: 25px 29px;
+  }
+  .experiment-row {
+    padding: 18px 0;
+  }
+  .experiment-copy strong {
+    font-size: 13px;
+  }
+  .experiment-copy > span {
+    font-size: 10px;
+  }
+  .experiment-copy > small {
+    font-size: 9px;
+  }
+  .mentor-card {
+    padding: 26px 30px 0;
+  }
+  .mentor-person strong {
+    font-size: 10px;
+  }
+  .mentor-person span {
+    font-size: 9px;
+  }
+  .mentor-card > button {
+    font-size: 11px;
+  }
+  .mini-milestones > button {
+    font-size: 11px;
+    padding: 13px 0;
+  }
+  .page-heading {
+    margin-bottom: 29px;
+  }
+  .metrics-grid {
+    margin-bottom: 29px;
+  }
+  .dashboard-main-grid {
+    margin-bottom: 27px;
+    gap: 27px;
+  }
+  .dashboard-bottom-grid {
+    gap: 27px;
+  }
+  .section-description {
+    font-size: 11px;
+  }
+  .panel-heading h2 {
+    font-size: 19px;
+  }
+  .metric-value {
+    font-size: 33px;
+  }
+  .page-heading h1 {
+    font-size: 34px;
+  }
+  .page-heading p {
+    font-size: 13px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 210px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .main-shell {
+    margin-left: 210px;
+  }
+  .main-content {
+    padding: 28px 26px 0;
+  }
+  .topbar {
+    padding: 0 26px;
+  }
+  .topbar-subtitle {
+    display: none;
+  }
+  .topbar-divider {
+    display: none;
+  }
+  .hero-copy {
+    padding-left: 25px;
+    width: 56%;
+  }
+  .hero-copy h2 {
+    font-size: 36px;
+  }
+  .hero-copy > p {
+    max-width: 300px;
+    font-size: 11px;
+  }
+  .hero-illustration {
+    right: -4%;
+    width: 54%;
+  }
+  .hero-illustration > svg {
+    width: 110%;
+    right: 0;
+  }
+  .hero-chapter {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+  .hero-actions {
+    gap: 13px;
+  }
+  .hero-sticker {
+    right: 20px;
+    bottom: 27px;
+  }
+  .metric-card {
+    padding: 15px 13px 12px;
+  }
+  .metric-label {
+    font-size: 9.5px;
+  }
+  .metric-value {
+    font-size: 25px;
+  }
+  .metric-unit {
+    font-size: 9px;
+  }
+  .metric-footer > span {
+    font-size: 7px;
+  }
+  .mini-chart {
+    width: 42px;
+  }
+  .dashboard-main-grid,
+  .dashboard-bottom-grid {
+    gap: 17px;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .panel-heading h2 {
+    font-size: 15px;
+  }
+  .recommended-label {
+    display: none;
+  }
+  .experiment-copy strong {
+    font-size: 10px;
+  }
+  .experiment-copy > span {
+    font-size: 8px;
+  }
+  .experiment-row {
+    gap: 9px;
+  }
+  .action-symbol {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+  .action-symbol > svg {
+    width: 19px;
+  }
+  .experiment-copy > small {
+    font-size: 7px;
+  }
+  .mentor-card {
+    padding: 20px 19px 0;
+  }
+  .mentor-card h2 {
+    font-size: 23px;
+    max-width: 200px;
+  }
+  .mentor-card > p {
+    font-size: 9.5px;
+  }
+  .mentor-person strong {
+    font-size: 8px;
+  }
+  .mentor-person span {
+    font-size: 7px;
+  }
+  .chart-heading {
+    flex-wrap: wrap;
+  }
+  .chart-toggle {
+    margin-top: 5px;
+  }
+  .chart-empty {
+    top: 25%;
+  }
+  .hero-corner {
+    display: none;
+  }
+  .journey-strip > div > span:not(.stage-icon):last-child {
+    display: none;
+  }
+  .business-canvas {
+    grid-template-rows: 260px 260px 180px;
+  }
+  .canvas-cell {
+    padding: 15px 10px 30px;
+  }
+  .canvas-cell-title {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .canvas-cell-title > svg {
+    width: 14px;
+  }
+  .canvas-cell-title > svg:last-child {
+    display: none;
+  }
+  .canvas-prompt {
+    font-size: 8px;
+  }
+  .canvas-cell textarea {
+    font-size: 10px;
+    padding: 8px 6px;
+  }
+  .hypothesis-tag {
+    font-size: 5px;
+    left: 11px;
+  }
+  .lesson-grid {
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journal-toolbar {
+    gap: 16px;
+  }
+  .journal-toolbar .view-tabs {
+    gap: 17px;
+  }
+  .view-tabs > button {
+    font-size: 11px;
+  }
+  .journey-card {
+    padding: 20px 19px 0;
+    gap: 12px;
+  }
+  .journey-card-copy h2 {
+    font-size: 14px;
+  }
+  .journey-card-symbol {
+    display: none;
+  }
+  .experiment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reflection-prompt p {
+    font-size: 8px;
+  }
+  .reflection-prompt button {
+    font-size: 8px;
+  }
+  .reflection-prompt {
+    padding: 13px 15px;
+  }
+  .journey-intro {
+    padding: 23px;
+    gap: 18px;
+  }
+  .journey-intro p {
+    font-size: 11px;
+  }
+  .page-heading h1 {
+    font-size: 28px;
+  }
+  .week-control {
+    gap: 12px;
+  }
+  .page-heading p {
+    font-size: 11px;
+  }
+  .hero-actions .text-button {
+    font-size: 9px;
+  }
+  .hero-actions .button {
+    font-size: 9px;
+    padding: 10px 12px;
+  }
+  .chart-legend > span:last-child {
+    display: none;
+  }
+  .page-footer {
+    font-size: 7px;
+  }
+  .page-footer > span:last-child {
+    display: none;
+  }
+  .playbook-feature {
+    padding: 28px;
+  }
+  .playbook-feature h2 {
+    font-size: 29px;
+  }
+  .book-illustration {
+    min-width: 200px;
+    width: 200px;
+  }
+  .source-list {
+    gap: 0 20px;
+  }
+}
+@media (max-width: 960px) {
+  .sidebar {
+    width: 185px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .main-shell {
+    margin-left: 185px;
+  }
+  .brand {
+    font-size: 28px;
+    gap: 8px;
+  }
+  .brand-mark {
+    transform: scale(0.85);
+    transform-origin: left;
+    width: 29px;
+  }
+  .brand-button {
+    padding-left: 12px;
+  }
+  .venture-switch {
+    padding: 11px 8px;
+    gap: 8px;
+  }
+  .venture-switch strong {
+    font-size: 12px;
+  }
+  .venture-switch small {
+    font-size: 9px;
+  }
+  .venture-switch .venture-monogram {
+    width: 29px;
+    height: 29px;
+  }
+  .nav-item {
+    font-size: 11px;
+    gap: 10px;
+    padding: 12px;
+  }
+  .sidebar-note {
+    padding: 13px 10px;
+  }
+  .sidebar-note strong {
+    font-size: 9px;
+  }
+  .sidebar-note p {
+    font-size: 9px;
+  }
+  .sidebar-note button {
+    font-size: 9px;
+  }
+  .help-link {
+    font-size: 8px;
+    gap: 5px;
+  }
+  .help-link > svg:first-child {
+    width: 15px;
+  }
+  .help-link > svg:last-child {
+    display: none;
+  }
+  .founder-profile strong {
+    font-size: 10px;
+  }
+  .founder-profile small {
+    font-size: 9px;
+  }
+  .main-content {
+    padding: 25px 23px 0;
+  }
+  .topbar {
+    padding: 0 23px;
+    height: 68px;
+  }
+  .page-heading h1 {
+    font-size: 24px;
+  }
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+  .page-heading p {
+    font-size: 10px;
+  }
+  .week-control {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 0;
+    align-items: flex-end;
+  }
+  .week-control > .button {
+    padding: 8px 13px;
+    min-height: 34px;
+    font-size: 10px;
+  }
+  .week-label {
+    font-size: 10px;
+  }
+  .venture-hero {
+    min-height: 275px;
+  }
+  .hero-copy {
+    padding: 25px 0 25px 24px;
+    width: 65%;
+  }
+  .hero-copy h2 {
+    font-size: 35px;
+  }
+  .hero-copy > p {
+    max-width: 260px;
+    font-size: 10px;
+  }
+  .hero-illustration {
+    width: 50%;
+    right: -8%;
+    bottom: -7%;
+    height: 90%;
+  }
+  .hero-sticker {
+    right: 25px;
+    bottom: 17px;
+    padding: 7px 9px;
+    font-size: 7px;
+  }
+  .hero-sticker strong {
+    font-size: 8px;
+  }
+  .sticker-icon {
+    height: 27px;
+    width: 27px;
+  }
+  .sticker-icon > svg {
+    width: 18px;
+  }
+  .sticker-star {
+    display: none;
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 22px;
+  }
+  .metric-card {
+    padding: 16px 18px 12px;
+  }
+  .metric-value {
+    font-size: 28px;
+  }
+  .metric-label {
+    font-size: 10px;
+  }
+  .metric-footer > span {
+    font-size: 8px;
+    max-width: 140px;
+  }
+  .mini-chart {
+    width: 60px;
+  }
+  .dashboard-main-grid,
+  .dashboard-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .experiment-copy strong {
+    font-size: 12px;
+  }
+  .experiment-copy > span {
+    font-size: 10px;
+  }
+  .experiment-copy > small {
+    font-size: 9px;
+  }
+  .experiment-row {
+    gap: 13px;
+    padding: 17px 0;
+  }
+  .action-symbol {
+    height: 42px;
+    width: 42px;
+  }
+  .action-symbol > svg {
+    width: 22px;
+  }
+  .panel-heading h2 {
+    font-size: 17px;
+  }
+  .section-description {
+    font-size: 11px;
+  }
+  .mentor-card {
+    padding: 23px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 25px;
+  }
+  .mentor-top {
+    grid-column: 1/3;
+  }
+  .mentor-card h2 {
+    font-size: 24px;
+    max-width: 260px;
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 14px;
+  }
+  .mentor-card > p {
+    grid-column: 2;
+    grid-row: 2/4;
+    font-size: 11px;
+    max-width: none;
+    align-self: start;
+    margin-top: 14px;
+  }
+  .mentor-person {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 20px 0;
+  }
+  .mentor-person strong {
+    font-size: 9px;
+  }
+  .mentor-person span {
+    font-size: 8px;
+  }
+  .mentor-card > button {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: end;
+    margin: 0;
+  }
+  .mentor-card-bottom {
+    grid-column: 1;
+    grid-row: 4;
+    padding: 11px 0;
+  }
+  .mentor-card-bottom > span {
+    font-size: 7px;
+  }
+  .mentor-dots {
+    display: none;
+  }
+  .chart-heading {
+    flex-wrap: nowrap;
+  }
+  .chart-toggle {
+    margin: 0;
+  }
+  .mini-milestones > button {
+    font-size: 11px;
+    padding: 12px 0;
+  }
+  .reflection-prompt {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reflection-prompt p {
+    font-size: 10px;
+  }
+  .reflection-prompt button {
+    margin-left: auto;
+    font-size: 9px;
+  }
+  .business-canvas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 1px;
+  }
+  .canvas-cell {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 200px;
+    padding: 18px 17px 30px;
+  }
+  .canvas-proposition {
+    grid-column: 1/3;
+    grid-row: 1;
+    min-height: 170px;
+  }
+  .canvas-partners {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .canvas-segments {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .canvas-activities {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .canvas-revenue {
+    grid-column: 1/3;
+    min-height: 170px;
+  }
+  .canvas-cell-title {
+    font-size: 12px;
+  }
+  .canvas-cell-title > svg {
+    width: 18px;
+  }
+  .canvas-prompt {
+    font-size: 9px;
+    margin: 9px 0;
+  }
+  .canvas-cell textarea {
+    font-size: 11px;
+    min-height: 75px;
+    padding: 10px;
+  }
+  .hypothesis-tag {
+    font-size: 6px;
+    left: 18px;
+  }
+  .canvas-cell-title > svg:last-child {
+    display: block;
+    margin-left: auto;
+    width: 12px;
+  }
+  .canvas-explainer {
+    font-size: 10px;
+    align-items: flex-start;
+  }
+  .canvas-explainer > svg {
+    margin-top: 2px;
+  }
+  .canvas-explainer strong {
+    display: block;
+    margin-bottom: 3px;
+  }
+  .source-credit {
+    font-size: 8px;
+  }
+  .journey-map {
+    grid-template-columns: 1fr;
+  }
+  .journey-intro-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .journey-intro-icon > svg {
+    width: 30px;
+  }
+  .journey-intro h2 {
+    font-size: 18px;
+  }
+  .journey-intro p {
+    font-size: 10px;
+  }
+  .journey-percentage {
+    font-size: 29px;
+  }
+  .journey-card-symbol {
+    display: block;
+  }
+  .journey-card-copy h2 {
+    font-size: 16px;
+  }
+  .journey-card-copy p {
+    font-size: 11px;
+  }
+  .view-heading .heading-actions {
+    align-items: flex-end;
+  }
+  .view-heading {
+    align-items: flex-start;
+  }
+  .heading-actions .button {
+    font-size: 9px;
+    padding: 8px 10px;
+    min-height: 34px;
+  }
+  .heading-actions .pill {
+    font-size: 8px;
+  }
+  .economics-grid {
+    grid-template-columns: 1fr;
+  }
+  .formula-row {
+    gap: 12px;
+  }
+  .formula-row strong {
+    font-size: 30px;
+  }
+  .formula-row small {
+    font-size: 8px;
+  }
+  .formula-row > div > span {
+    font-size: 10px;
+  }
+  .contribution-block {
+    padding: 12px 16px;
+  }
+  .formula-row > svg {
+    width: 18px;
+  }
+  .economics-formula {
+    padding: 23px;
+  }
+  .economics-formula h2 {
+    font-size: 21px;
+  }
+  .journal-toolbar {
+    flex-wrap: wrap;
+  }
+  .journal-toolbar .view-tabs {
+    width: 100%;
+    flex: auto;
+    order: 2;
+    margin-top: 2px;
+  }
+  .search-box {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 10px 13px;
+    order: 1;
+  }
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+  .playbook-feature {
+    padding: 25px;
+  }
+  .playbook-feature h2 {
+    font-size: 26px;
+  }
+  .playbook-feature p {
+    font-size: 10px;
+  }
+  .book-illustration {
+    width: 160px;
+    min-width: 160px;
+    height: 220px;
+    margin-right: -10px;
+  }
+  .illustrated-book {
+    width: 140px;
+    height: 200px;
+    padding: 23px 18px;
+  }
+  .illustrated-book > strong {
+    font-size: 26px;
+  }
+  .illustrated-book > svg {
+    width: 42px;
+    margin-top: 2px;
+  }
+  .illustrated-book > span {
+    font-size: 5px;
+  }
+  .illustrated-book > small {
+    font-size: 4px;
+  }
+  .book-star {
+    font-size: 35px;
+    left: -6px;
+    top: 10px;
+  }
+  .book-leaf {
+    bottom: -10px;
+    right: -12px;
+  }
+  .lesson-grid {
+    gap: 14px;
+  }
+  .lesson-card {
+    padding: 19px;
+  }
+  .lesson-card h2 {
+    font-size: 17px;
+  }
+  .lesson-card > p {
+    font-size: 10px;
+  }
+  .lesson-card-top {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .lesson-card .pill {
+    font-size: 7px;
+  }
+  .lesson-card-top .action-symbol {
+    height: 36px;
+    width: 36px;
+  }
+  .lesson-card-top .action-symbol > svg {
+    width: 20px;
+  }
+  .source-list {
+    grid-template-columns: 1fr;
+  }
+  .event-banner,
+  .finish-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 10px;
+  }
+  .event-banner > span {
+    gap: 5px;
+  }
+  .event-banner button,
+  .finish-banner button {
+    align-self: flex-end;
+    font-size: 9px;
+  }
+  .toast {
+    left: calc(50% + 80px);
+  }
+  .journey-strip {
+    font-size: 9px;
+  }
+  .journey-strip > button {
+    font-size: 9px;
+  }
+  .journey-strip .progress-track {
+    width: 60px;
+  }
+  .view-heading > .heading-actions:has(.button) {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .journal-toolbar .view-tabs {
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    width: 235px;
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+    padding: 28px 20px 0;
+  }
+  .sidebar-open {
+    transform: translateX(0);
+  }
+  .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #112c2380;
+    z-index: 29;
+    backdrop-filter: blur(2px);
+  }
+  .sidebar .brand {
+    font-size: 31px;
+  }
+  .sidebar .brand-mark {
+    transform: none;
+    width: 32px;
+  }
+  .sidebar .venture-switch {
+    padding: 13px 10px;
+    margin: 30px 0;
+  }
+  .sidebar .venture-switch strong {
+    font-size: 13px;
+  }
+  .sidebar .venture-switch small {
+    font-size: 10px;
+  }
+  .sidebar .venture-switch .venture-monogram {
+    width: 35px;
+    height: 35px;
+  }
+  .sidebar .nav-item {
+    font-size: 13px;
+    padding: 12px 14px;
+  }
+  .sidebar-bottom {
+    padding-top: 30px;
+  }
+  .sidebar-note strong {
+    font-size: 11px;
+  }
+  .sidebar-note p {
+    font-size: 10px;
+  }
+  .sidebar-note button {
+    font-size: 10px;
+  }
+  .help-link {
+    font-size: 10px;
+  }
+  .founder-profile strong {
+    font-size: 11px;
+  }
+  .founder-profile small {
+    font-size: 10px;
+  }
+  .main-shell {
+    margin-left: 0;
+  }
+  .topbar {
+    height: 64px;
+    padding: 0 20px;
+  }
+  .topbar-left {
+    gap: 10px;
+  }
+  .mobile-menu {
+    display: flex;
+    margin-left: -6px;
+  }
+  .topbar-title {
+    font-size: 12px;
+  }
+  .topbar-right {
+    gap: 12px;
+  }
+  .save-status {
+    font-size: 8px;
+    gap: 4px;
+  }
+  .topbar-help {
+    display: none;
+  }
+  .topbar-avatar .avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .main-content {
+    padding: 27px 20px 0;
+  }
+  .page-heading {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .page-heading h1 {
+    font-size: 25px;
+    letter-spacing: -0.9px;
+  }
+  .page-heading p {
+    font-size: 10px;
+    max-width: 270px;
+    line-height: 1.8;
+    margin-top: 8px;
+  }
+  .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1.3px;
+    margin-bottom: 7px;
+  }
+  .week-control {
+    min-width: 80px;
+    gap: 11px;
+  }
+  .week-control > .button {
+    font-size: 9px;
+    padding: 8px 11px;
+    gap: 8px;
+  }
+  .week-control > .button > svg {
+    width: 14px;
+  }
+  .week-label {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .week-dot {
+    width: 5px;
+    height: 5px;
+  }
+  .venture-hero {
+    min-height: 285px;
+  }
+  .hero-copy {
+    padding: 24px 0 26px 25px;
+    width: 66%;
+  }
+  .hero-copy h2 {
+    font-size: 36px;
+    margin-top: 17px;
+  }
+  .hero-copy > p {
+    font-size: 10px;
+    max-width: 260px;
+    line-height: 1.9;
+    margin-top: 14px;
+  }
+  .hero-chapter {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+    gap: 5px;
+  }
+  .chapter-line {
+    width: 9px;
+  }
+  .hero-actions {
+    gap: 15px;
+    margin-top: 22px;
+  }
+  .hero-actions .button {
+    font-size: 9px;
+  }
+  .hero-actions .text-button {
+    font-size: 8px;
+  }
+  .hero-actions .text-button > svg {
+    width: 12px;
+  }
+  .hero-illustration {
+    width: 45%;
+    right: -3%;
+    height: 88%;
+    bottom: -6%;
+  }
+  .hero-illustration > svg {
+    width: 135%;
+    right: -5%;
+    height: 100%;
+    bottom: -3%;
+  }
+  .hero-sticker {
+    right: 4%;
+    bottom: 24px;
+    font-size: 6px;
+    padding: 7px 8px;
+    gap: 6px;
+    transform: rotate(-5deg);
+  }
+  .hero-sticker strong {
+    font-size: 7px;
+  }
+  .sticker-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .sticker-icon > svg {
+    width: 16px;
+  }
+  .journey-strip {
+    padding: 15px 2px 20px;
+  }
+  .journey-strip > div {
+    gap: 6px;
+  }
+  .journey-strip strong {
+    font-size: 9px;
+  }
+  .strip-divider {
+    display: none;
+  }
+  .journey-strip > button {
+    gap: 7px;
+    font-size: 8px;
+  }
+  .journey-strip > button > svg {
+    width: 13px;
+  }
+  .journey-strip .progress-track {
+    width: 46px;
+    height: 3px;
+  }
+  .stage-icon > svg {
+    width: 15px;
+  }
+  .metric-label {
+    font-size: 10px;
+  }
+  .metric-card {
+    padding: 15px 16px 12px;
+  }
+  .metric-value {
+    font-size: 28px;
+    margin-top: 12px;
+  }
+  .metric-unit {
+    font-size: 10px;
+  }
+  .metric-footer > span {
+    font-size: 7px;
+  }
+  .metrics-grid {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .metric-icon {
+    height: 26px;
+    width: 26px;
+  }
+  .metric-footer {
+    margin-top: 12px;
+  }
+  .metric-footer > span {
+    max-width: 120px;
+  }
+  .mini-chart {
+    width: 42px;
+  }
+  .panel {
+    padding: 21px 22px;
+  }
+  .panel-heading h2 {
+    font-size: 18px;
+  }
+  .small-eyebrow {
+    font-size: 7px;
+  }
+  .section-description {
+    font-size: 10px;
+  }
+  .experiment-copy strong {
+    font-size: 12px;
+  }
+  .experiment-copy > span {
+    font-size: 9px;
+  }
+  .experiment-copy > small {
+    font-size: 8px;
+  }
+  .experiment-row {
+    padding: 16px 0;
+  }
+  .experiment-arrow {
+    height: 25px;
+    width: 25px;
+  }
+  .panel-bottom-link {
+    font-size: 10px;
+    padding-top: 15px;
+  }
+  .mentor-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    padding: 23px;
+  }
+  .mentor-card h2 {
+    font-size: 24px;
+  }
+  .mentor-card > p {
+    font-size: 10px;
+  }
+  .mentor-person {
+    margin-bottom: 15px;
+  }
+  .mentor-person strong {
+    font-size: 8px;
+  }
+  .mentor-person span {
+    font-size: 7px;
+  }
+  .mentor-person .avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .mentor-card > button {
+    font-size: 8px;
+    padding: 10px;
+  }
+  .mentor-card-bottom {
+    padding: 5px 0;
+  }
+  .mentor-card-bottom > span:first-child {
+    font-size: 6px;
+  }
+  .chart-heading h2 {
+    font-size: 17px;
+  }
+  .revenue-chart > svg {
+    max-height: none;
+  }
+  .chart-empty {
+    top: 31%;
+  }
+  .chart-toggle button {
+    font-size: 7px;
+    padding: 4px 6px;
+  }
+  .chart-value {
+    font-size: 25px;
+  }
+  .chart-legend {
+    font-size: 8px;
+  }
+  .mini-milestones {
+    margin-top: 15px;
+  }
+  .mini-milestones > button {
+    font-size: 11px;
+  }
+  .reflection-prompt {
+    padding: 17px 19px;
+    align-items: flex-start;
+  }
+  .reflection-prompt p {
+    font-size: 10px;
+    line-height: 1.9;
+  }
+  .reflection-prompt p strong {
+    display: block;
+  }
+  .reflection-prompt button {
+    font-size: 10px;
+  }
+  .page-footer {
+    font-size: 7px;
+    padding-bottom: 23px;
+    line-height: 1.8;
+  }
+  .view-heading {
+    flex-wrap: wrap;
+  }
+  .view-heading .heading-actions {
+    flex-direction: row !important;
+    align-items: center;
+    margin-top: 5px;
+  }
+  .heading-actions .button {
+    font-size: 9px;
+  }
+  .view-heading .heading-actions > .pill {
+    font-size: 9px;
+  }
+  .view-heading h1 {
+    font-size: 26px;
+  }
+  .view-heading p {
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .journey-intro {
+    padding: 24px 21px;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .journey-intro-icon {
+    display: none;
+  }
+  .journey-intro h2 {
+    font-size: 20px;
+  }
+  .journey-intro p {
+    font-size: 11px;
+  }
+  .journey-percentage {
+    font-size: 30px;
+    align-self: center;
+  }
+  .journey-percentage small {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+  .journey-map {
+    gap: 16px;
+  }
+  .journey-card {
+    padding: 22px 20px 0;
+  }
+  .journey-card-copy h2 {
+    font-size: 17px;
+  }
+  .journey-card-symbol {
+    display: none;
+  }
+  .journey-card-copy p {
+    font-size: 10px;
+  }
+  .journey-number {
+    height: 37px;
+    width: 37px;
+    font-size: 14px;
+  }
+  .journey-card-footer button {
+    font-size: 9px;
+  }
+  .journey-card-footer .pill {
+    font-size: 8px;
+  }
+  .view-tabs {
+    gap: 22px;
+  }
+  .view-tabs > button {
+    font-size: 11px;
+  }
+  .experiment-grid {
+    gap: 13px;
+  }
+  .experiment-tile {
+    padding: 17px 15px;
+  }
+  .experiment-tile h3 {
+    font-size: 13px;
+  }
+  .experiment-tile > p {
+    font-size: 10px;
+  }
+  .tile-top {
+    margin-bottom: 17px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tile-top .action-symbol {
+    height: 35px;
+    width: 35px;
+  }
+  .tile-top .action-symbol > svg {
+    width: 19px;
+  }
+  .tile-top .pill {
+    font-size: 7px;
+    padding: 3px 6px;
+  }
+  .tile-footer {
+    font-size: 8px;
+  }
+  .canvas-explainer {
+    padding: 13px 14px;
+    font-size: 10px;
+  }
+  .canvas-explainer > svg {
+    width: 16px;
+  }
+  .canvas-cell {
+    min-height: 225px;
+    padding: 17px 15px 30px;
+  }
+  .canvas-cell-title {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .canvas-cell-title > svg {
+    width: 17px;
+  }
+  .canvas-proposition,
+  .canvas-revenue {
+    min-height: 180px;
+  }
+  .hypothesis-tag {
+    left: 16px;
+  }
+  .canvas-cell textarea {
+    font-size: 10px;
+  }
+  .problem-note {
+    padding: 17px;
+    gap: 13px;
+  }
+  .problem-note input {
+    font-size: 11px;
+  }
+  .source-credit {
+    font-size: 8px;
+  }
+  .formula-row {
+    gap: 9px;
+    margin: 25px 0;
+  }
+  .formula-row > div > span {
+    font-size: 8px;
+  }
+  .formula-row strong {
+    font-size: 29px;
+  }
+  .formula-row small {
+    font-size: 7px;
+    max-width: 75px;
+  }
+  .contribution-block {
+    padding: 10px 12px;
+  }
+  .formula-row > svg {
+    width: 12px;
+  }
+  .equals {
+    font-size: 21px;
+  }
+  .economics-formula {
+    padding: 22px 20px;
+  }
+  .economics-formula h2 {
+    font-size: 23px;
+  }
+  .economics-formula > p {
+    font-size: 10px;
+    text-align: left;
+    line-height: 1.8;
+  }
+  .economics-grid {
+    gap: 19px;
+    margin-top: 19px;
+  }
+  .economics-grid h2 {
+    font-size: 20px;
+  }
+  .big-number {
+    font-size: 44px;
+  }
+  .big-number > span {
+    font-size: 11px;
+  }
+  .finance-list > div {
+    font-size: 11px;
+  }
+  .journal-toolbar .view-tabs {
+    gap: 24px;
+    overflow-x: auto;
+  }
+  .journal-toolbar .view-tabs > button {
+    font-size: 10px;
+  }
+  .journal-card {
+    padding: 23px;
+  }
+  .journal-card h2 {
+    font-size: 19px;
+  }
+  .journal-card > p {
+    font-size: 11px;
+  }
+  .journal-learning > p {
+    font-size: 10px;
+  }
+  .journal-card-meta {
+    font-size: 9px;
+  }
+  .journal-card-meta > span:last-child {
+    font-size: 7px;
+  }
+  .journal-card-footer {
+    font-size: 8px;
+  }
+  .journal-card-footer button {
+    font-size: 9px;
+  }
+  .playbook-feature {
+    padding: 25px 22px;
+    gap: 0;
+  }
+  .playbook-feature > div:first-child {
+    max-width: 65%;
+  }
+  .playbook-feature h2 {
+    font-size: 27px;
+  }
+  .playbook-feature p {
+    font-size: 10px;
+    line-height: 1.9;
+  }
+  .playbook-feature .small-eyebrow {
+    font-size: 6px;
+    letter-spacing: 0.9px;
+  }
+  .playbook-feature .button {
+    font-size: 9px;
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .book-illustration {
+    width: 120px;
+    min-width: 120px;
+    margin-right: -10px;
+  }
+  .illustrated-book {
+    width: 108px;
+    height: 165px;
+    padding: 17px 11px;
+    border-left-width: 4px;
+  }
+  .illustrated-book > strong {
+    font-size: 23px;
+    margin-top: 10px;
+  }
+  .illustrated-book > span {
+    font-size: 4px;
+  }
+  .illustrated-book > svg {
+    height: 40px;
+    width: 40px;
+    margin-top: 3px;
+  }
+  .illustrated-book > small {
+    font-size: 3px;
+    bottom: 13px;
+  }
+  .book-star {
+    font-size: 29px;
+    left: -8px;
+    top: 12px;
+  }
+  .book-leaf > svg {
+    width: 35px;
+  }
+  .book-leaf {
+    bottom: 6px;
+    right: -6px;
+  }
+  .lesson-grid {
+    gap: 13px;
+  }
+  .lesson-card {
+    padding: 19px 17px;
+  }
+  .lesson-card-top {
+    gap: 7px;
+    margin-bottom: 20px;
+  }
+  .lesson-card-top .action-symbol {
+    height: 33px;
+    width: 33px;
+  }
+  .reading-time {
+    font-size: 7px;
+    gap: 3px;
+  }
+  .reading-time > svg {
+    width: 11px;
+  }
+  .lesson-card h2 {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .lesson-card > p {
+    font-size: 10px;
+  }
+  .lesson-card .small-eyebrow {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+  .lesson-card-footer {
+    font-size: 8px;
+  }
+  .lesson-card-footer > svg {
+    width: 13px;
+  }
+  .lesson-card-top .pill {
+    font-size: 6px;
+    padding: 3px 5px;
+  }
+  .sources-panel h2 {
+    font-size: 25px;
+  }
+  .sources-panel > p {
+    font-size: 11px;
+  }
+  .sources-panel .source-list strong {
+    font-size: 10px;
+  }
+  .sources-panel .source-list a > div > span {
+    font-size: 8px;
+  }
+  .modal-backdrop {
+    padding: 25px 13px;
+    align-items: flex-start;
+  }
+  .modal,
+  .modal-wide {
+    padding: 31px 24px;
+    border-radius: 11px;
+    margin: auto 0;
+  }
+  .modal-title {
+    font-size: 26px;
+    max-width: 100%;
+  }
+  .modal-intro {
+    font-size: 12px;
+  }
+  .modal-actions {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+  .modal-actions .button {
+    font-size: 10px;
+    padding: 10px 13px;
+  }
+  .modal-actions > .text-button {
+    font-size: 10px;
+  }
+  .modal-actions > .fine-print {
+    font-size: 8px;
+    max-width: 150px;
+  }
+  .modal-symbol {
+    height: 49px;
+    width: 49px;
+    margin-bottom: 21px;
+  }
+  .option-title {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .option-title > span {
+    font-size: 11px;
+  }
+  .decision-option {
+    padding: 16px 13px;
+    gap: 10px;
+  }
+  .option-content > p {
+    font-size: 10px;
+    line-height: 1.9;
+  }
+  .option-content > small {
+    font-size: 8px;
+  }
+  .learning-callout {
+    padding: 17px;
+    gap: 10px;
+  }
+  .learning-callout p {
+    font-size: 11px;
+  }
+  .result-signals > div {
+    padding: 12px 8px;
+  }
+  .result-signals > div > span {
+    font-size: 7px;
+  }
+  .result-signals strong {
+    font-size: 25px;
+  }
+  .result-footer-note {
+    font-size: 8px;
+  }
+  .welcome-title {
+    font-size: 28px;
+  }
+  .welcome-steps p {
+    font-size: 10px;
+  }
+  .welcome-steps strong {
+    font-size: 11px;
+  }
+  .welcome-steps > div {
+    gap: 12px;
+  }
+  .welcome-steps > div > svg {
+    width: 20px;
+  }
+  .welcome-footnote {
+    font-size: 9px;
+  }
+  .welcome-brand {
+    margin-bottom: 25px;
+  }
+  .gentle-warning {
+    font-size: 10px;
+    padding: 12px;
+  }
+  .week-preview {
+    padding: 17px;
+  }
+  .week-preview .finance-line {
+    font-size: 10px;
+  }
+  .week-preview .finance-line:last-child {
+    font-size: 11px;
+  }
+  .report-hero strong {
+    font-size: 36px;
+  }
+  .report-hero small {
+    font-size: 8px;
+    line-height: 1.9;
+  }
+  .report-hero {
+    padding: 20px 16px;
+  }
+  .report-finances {
+    padding: 0 2px;
+  }
+  .event-context {
+    font-size: 9px;
+    align-items: flex-start;
+    line-height: 1.9;
+  }
+  .event-context > svg {
+    margin-top: 2px;
+  }
+  .venture-option {
+    padding: 15px 12px;
+    gap: 9px;
+  }
+  .venture-option .venture-monogram {
+    width: 31px;
+    height: 31px;
+  }
+  .venture-option .venture-monogram > svg {
+    width: 22px;
+  }
+  .venture-option h3 {
+    font-size: 15px;
+  }
+  .venture-option p {
+    font-size: 10px;
+  }
+  .venture-option small {
+    font-size: 7px;
+  }
+  .venture-option .small-eyebrow {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+  .venture-option > input {
+    width: 12px;
+    height: 12px;
+  }
+  .lesson-dialog .modal-title {
+    font-size: 29px;
+  }
+  .lesson-dialog-meta {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lesson-dialog-meta .lesson-passed {
+    font-size: 8px !important;
+    margin-left: 0;
+  }
+  .lesson-deck {
+    font-size: 13px;
+  }
+  .lesson-body p {
+    font-size: 12px;
+    line-height: 2;
+  }
+  .lesson-example {
+    padding: 19px;
+  }
+  .lesson-example p {
+    font-size: 11px;
+  }
+  .lesson-formula {
+    padding: 15px;
+    font-size: 11px;
+  }
+  .lesson-try {
+    padding: 10px 15px;
+    gap: 10px;
+  }
+  .lesson-try p {
+    font-size: 11px;
+  }
+  .concept-check {
+    padding: 20px 16px;
+  }
+  .concept-check h3 {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .quiz-option {
+    padding: 12px;
+    font-size: 10px;
+    gap: 9px;
+  }
+  .quiz-feedback {
+    font-size: 10px;
+    padding: 13px;
+    gap: 9px;
+  }
+  .concept-check > .button {
+    font-size: 10px;
+  }
+  .lesson-sources a {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+  .reflection-header .modal-title {
+    font-size: 27px;
+  }
+  .reflection-stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+    padding: 20px 0;
+    margin: 22px 0;
+  }
+  .reflection-stats > div:nth-child(2) {
+    border: 0;
+  }
+  .reflection-stats strong {
+    font-size: 29px;
+  }
+  .reflection-stats > div > span {
+    font-size: 9px;
+  }
+  .assessment-columns {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .assessment-columns h3 {
+    font-size: 16px;
+  }
+  .assessment-signal > div:first-child {
+    font-size: 11px;
+  }
+  .reflection-advice p {
+    font-size: 12px;
+  }
+  .reflection-question {
+    padding: 17px;
+    gap: 12px;
+  }
+  .reflection-question p {
+    font-size: 11px;
+  }
+  .reflection-question h3 {
+    font-size: 15px;
+  }
+  .reflection-question .text-button {
+    font-size: 9px;
+  }
+  .reflection-badge {
+    height: 85px;
+    width: 85px;
+    margin-top: 15px;
+  }
+  .model-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .model-grid > section {
+    padding: 22px;
+  }
+  .model-grid h3 {
+    font-size: 16px;
+  }
+  .model-grid p {
+    font-size: 12px;
+  }
+  .toast {
+    left: 50%;
+    bottom: 17px;
+    font-size: 10px;
+    padding: 12px 14px;
+    max-width: calc(100vw - 28px);
+    width: max-content;
+  }
+  .event-banner,
+  .finish-banner {
+    font-size: 10px;
+  }
+  .empty-state {
+    padding: 50px 25px;
+    min-height: 330px;
+  }
+  .empty-state h3 {
+    font-size: 21px;
+  }
+  .empty-state p {
+    font-size: 11px;
+  }
+  .empty-state .button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .main-content {
+    padding: 23px 16px 0;
+  }
+  .topbar {
+    padding: 0 16px;
+  }
+  .page-heading h1 {
+    font-size: 22px;
+  }
+  .page-heading p {
+    font-size: 9px;
+  }
+  .hero-copy {
+    padding-left: 21px;
+    width: 75%;
+  }
+  .hero-copy h2 {
+    font-size: 34px;
+  }
+  .hero-copy > p {
+    font-size: 9px;
+    max-width: 230px;
+  }
+  .venture-hero {
+    min-height: 280px;
+  }
+  .hero-illustration {
+    width: 44%;
+    right: -6%;
+    height: 77%;
+    bottom: -5%;
+  }
+  .hero-sticker {
+    bottom: 25px;
+    right: 12px;
+    padding: 6px;
+    font-size: 5px;
+    gap: 4px;
+  }
+  .hero-sticker strong {
+    font-size: 6px;
+  }
+  .sticker-icon {
+    height: 20px;
+    width: 20px;
+  }
+  .hero-actions {
+    gap: 13px;
+  }
+  .hero-actions .button {
+    font-size: 8px;
+    padding: 9px 10px;
+    gap: 5px;
+  }
+  .hero-actions .button > svg {
+    width: 14px;
+  }
+  .hero-actions .text-button {
+    font-size: 7px;
+    gap: 4px;
+  }
+  .hero-copy > p {
+    max-width: 220px;
+  }
+  .metric-card {
+    padding: 14px 13px 11px;
+  }
+  .metric-label {
+    font-size: 9px;
+  }
+  .metric-value {
+    font-size: 26px;
+  }
+  .metric-unit {
+    font-size: 8px;
+  }
+  .metric-footer > span {
+    font-size: 6.5px;
+  }
+  .mini-chart {
+    width: 36px;
+  }
+  .panel {
+    padding: 20px 18px;
+  }
+  .panel-heading h2 {
+    font-size: 16px;
+  }
+  .experiment-copy strong {
+    font-size: 11px;
+  }
+  .experiment-copy > span {
+    font-size: 8px;
+  }
+  .experiment-copy > small {
+    font-size: 7px;
+  }
+  .experiment-row {
+    gap: 10px;
+  }
+  .action-symbol {
+    height: 37px;
+    width: 37px;
+  }
+  .action-symbol > svg {
+    width: 20px;
+  }
+  .mentor-card {
+    padding: 21px 19px;
+    gap: 0 15px;
+  }
+  .mentor-card h2 {
+    font-size: 22px;
+  }
+  .mentor-card > p {
+    font-size: 9px;
+  }
+  .mentor-person {
+    gap: 6px;
+  }
+  .mentor-person strong {
+    font-size: 7px;
+  }
+  .mentor-person span {
+    font-size: 6px;
+  }
+  .mentor-person .avatar {
+    width: 25px;
+    height: 25px;
+  }
+  .mentor-card > button {
+    font-size: 7px;
+    padding: 9px 8px;
+  }
+  .mentor-card > button > svg {
+    width: 12px;
+  }
+  .mentor-card-bottom > span:first-child {
+    font-size: 5.5px;
+    gap: 3px;
+  }
+  .chart-heading h2 {
+    font-size: 15px;
+  }
+  .chart-heading {
+    gap: 5px;
+  }
+  .chart-toggle {
+    padding: 2px;
+    gap: 0;
+  }
+  .chart-toggle button {
+    font-size: 6px;
+    padding: 4px;
+  }
+  .chart-empty {
+    top: 25%;
+  }
+  .chart-empty span {
+    font-size: 9px;
+  }
+  .chart-empty small {
+    font-size: 7px;
+  }
+  .journey-card-copy h2 {
+    font-size: 15px;
+  }
+  .journey-card {
+    gap: 11px;
+  }
+  .journey-number {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+  .journey-card-footer .pill {
+    font-size: 7px;
+  }
+  .journey-card-footer button {
+    font-size: 8px;
+  }
+  .journey-intro {
+    padding: 21px 18px;
+    gap: 10px;
+  }
+  .journey-intro h2 {
+    font-size: 18px;
+  }
+  .journey-intro p {
+    font-size: 10px;
+  }
+  .journey-percentage {
+    font-size: 26px;
+  }
+  .journey-percentage small {
+    font-size: 7px;
+  }
+  .view-tabs {
+    gap: 17px;
+  }
+  .view-tabs > button {
+    font-size: 10px;
+  }
+  .journal-toolbar .view-tabs {
+    gap: 19px;
+  }
+  .journal-toolbar .view-tabs > button {
+    font-size: 9px;
+  }
+  .lesson-card {
+    padding: 17px 14px;
+  }
+  .lesson-card h2 {
+    font-size: 15px;
+  }
+  .lesson-card > p {
+    font-size: 9px;
+  }
+  .lesson-card-top {
+    gap: 6px;
+  }
+  .reading-time {
+    font-size: 6px;
+  }
+  .lesson-card .small-eyebrow {
+    font-size: 5.5px;
+  }
+  .lesson-card-top .pill {
+    font-size: 5px;
+    padding: 3px 4px;
+    gap: 3px;
+  }
+  .lesson-card-top .pill > svg {
+    width: 10px;
+  }
+  .lesson-card-footer {
+    font-size: 7px;
+  }
+  .playbook-feature {
+    padding: 23px 18px;
+  }
+  .playbook-feature h2 {
+    font-size: 25px;
+  }
+  .playbook-feature p {
+    font-size: 9px;
+  }
+  .playbook-feature .button {
+    font-size: 8px;
+    padding: 9px 10px;
+    gap: 5px;
+  }
+  .book-illustration {
+    min-width: 100px;
+    width: 100px;
+    margin-right: -10px;
+  }
+  .illustrated-book {
+    width: 95px;
+    height: 150px;
+    padding: 17px 10px;
+  }
+  .illustrated-book > strong {
+    font-size: 20px;
+  }
+  .illustrated-book > span {
+    font-size: 3px;
+  }
+  .illustrated-book > svg {
+    height: 35px;
+    width: 35px;
+  }
+  .illustrated-book > small {
+    font-size: 2.5px;
+  }
+  .canvas-cell {
+    padding: 15px 13px 29px;
+  }
+  .canvas-cell-title {
+    font-size: 10px;
+  }
+  .canvas-cell-title > svg {
+    width: 15px;
+  }
+  .canvas-prompt {
+    font-size: 8px;
+  }
+  .canvas-cell textarea {
+    font-size: 9px;
+  }
+  .canvas-cell-title > svg:last-child {
+    display: none;
+  }
+  .formula-row strong {
+    font-size: 25px;
+  }
+  .formula-row small {
+    font-size: 6px;
+  }
+  .formula-row > div > span {
+    font-size: 7px;
+  }
+  .contribution-block {
+    padding: 10px;
+  }
+  .formula-row {
+    gap: 7px;
+  }
+  .economics-formula h2 {
+    font-size: 21px;
+  }
+  .modal,
+  .modal-wide {
+    padding: 30px 20px;
+  }
+  .modal-actions > .fine-print {
+    max-width: 120px;
+    font-size: 7px;
+  }
+  .modal-actions .button {
+    font-size: 9px;
+    padding: 10px 11px;
+    gap: 7px;
+  }
+  .modal-actions > .text-button {
+    font-size: 9px;
+  }
+  .modal-title {
+    font-size: 25px;
+  }
+  .option-title {
+    font-size: 10px;
+  }
+  .option-title > span {
+    font-size: 10px;
+  }
+  .option-content > p {
+    font-size: 9px;
+  }
+  .lesson-dialog .modal-title {
+    font-size: 26px;
+  }
+  .welcome-title {
+    font-size: 26px;
+  }
+  .result-signals > div > span {
+    font-size: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

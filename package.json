@@ -1,0 +1,30 @@
+{
+  "name": "foundry-entrepreneurship-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "test": "node --test tests/engine.test.js tests/country.test.js",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "test:pwa": "playwright test --config playwright.pwa.config.js",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "phaser": "^3.90.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.58.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "prettier": "^3.10.1",
+    "vite": "^6.3.6",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

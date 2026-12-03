@@ -1,0 +1,590 @@
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 260px;
+  z-index: 200;
+  background: #244b3b;
+  color: #fffced;
+  padding: 12px 18px;
+  border-radius: 6px;
+  transform: translateY(-150%);
+  font-size: 13px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.nav-caption {
+  color: #95aa96;
+}
+.sidebar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #57705c #1c3c32;
+}
+.sidebar > * {
+  flex-shrink: 0;
+}
+.illustrated-book {
+  background: #566d4b;
+}
+.illustrated-book > span,
+.illustrated-book > small {
+  color: #fffce9;
+}
+.hero-copy > p {
+  font-size: 12px;
+}
+.metric-footer > span {
+  font-size: 9px;
+  max-width: 155px;
+}
+.section-description {
+  font-size: 11px;
+}
+.experiment-copy strong {
+  font-size: 12px;
+}
+.experiment-copy > span {
+  font-size: 10px;
+}
+.experiment-copy > small {
+  font-size: 9px;
+}
+.mentor-card > p {
+  font-size: 12px;
+}
+.mentor-person strong {
+  font-size: 10px;
+}
+.mentor-person span {
+  font-size: 9px;
+}
+.panel-bottom-link {
+  font-size: 10px;
+}
+.mini-milestones > button {
+  font-size: 11px;
+}
+.mentor-card > button {
+  font-size: 10px;
+}
+.mentor-card-bottom > span:first-child {
+  font-size: 9px;
+}
+.reflection-prompt p,
+.reflection-prompt button {
+  font-size: 11px;
+}
+.modal-intro {
+  font-size: 13px;
+}
+.option-title {
+  font-size: 12px;
+}
+.option-content > p {
+  font-size: 12px;
+}
+.option-content > small {
+  font-size: 10px;
+}
+.option-list {
+  gap: 14px;
+}
+.action-context {
+  font-size: 11px;
+}
+.action-bottom-note {
+  font-size: 10px;
+}
+.fine-print {
+  font-size: 10px;
+}
+.learning-callout p {
+  font-size: 12px;
+}
+.form-label {
+  font-size: 12px;
+}
+.form-input {
+  font-size: 13px;
+}
+.lesson-body p {
+  font-size: 14px;
+}
+.lesson-deck {
+  font-size: 16px;
+}
+.lesson-example p {
+  font-size: 13px;
+}
+.lesson-try p {
+  font-size: 13px;
+}
+.quiz-option {
+  font-size: 12px;
+}
+.quiz-feedback {
+  font-size: 12px;
+}
+.model-grid p {
+  font-size: 12px;
+}
+.lesson-sources a {
+  font-size: 11px;
+}
+.lesson-card > p {
+  font-size: 12px;
+}
+.reading-time {
+  font-size: 9px;
+}
+.source-list strong {
+  font-size: 12px;
+}
+.source-list a > div > span {
+  font-size: 10px;
+}
+.canvas-cell textarea {
+  font-size: 12px;
+}
+.journal-card > p {
+  font-size: 12px;
+}
+.journal-learning > p {
+  font-size: 11px;
+}
+.chart-legend {
+  font-size: 9px;
+}
+.chart-empty span {
+  font-size: 11px;
+}
+.chart-empty small {
+  font-size: 9px;
+}
+.chart-value > span {
+  font-size: 10px;
+}
+.revenue-chart svg text {
+  fill: #65765b;
+}
+.finish-banner > span {
+  font-size: 12px;
+}
+@media (max-width: 1200px) and (min-width: 701px) {
+  .hero-copy > p {
+    font-size: 11px;
+  }
+  .experiment-copy strong {
+    font-size: 11px;
+  }
+  .experiment-copy > span {
+    font-size: 9px;
+  }
+  .experiment-copy > small {
+    font-size: 8px;
+  }
+  .mentor-card > p {
+    font-size: 11px;
+  }
+  .metric-footer > span {
+    font-size: 8px;
+  }
+  .mentor-person strong {
+    font-size: 9px;
+  }
+  .mentor-person span {
+    font-size: 8px;
+  }
+  .mentor-card-bottom > span:first-child {
+    font-size: 7px;
+  }
+  .mentor-card > button {
+    font-size: 9px;
+  }
+  .reflection-prompt p,
+  .reflection-prompt button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    visibility: hidden;
+  }
+  .sidebar-open {
+    visibility: visible;
+  }
+  .revenue-chart > svg {
+    height: 180px;
+  }
+  .chart-empty {
+    top: 20%;
+  }
+  .skip-link {
+    left: 20px;
+  }
+  .hero-copy > p {
+    font-size: 11px;
+  }
+  .metric-footer > span {
+    font-size: 9px;
+  }
+  .mini-chart {
+    width: 35px;
+  }
+  .experiment-copy strong {
+    font-size: 12px;
+  }
+  .experiment-copy > span {
+    font-size: 10px;
+  }
+  .experiment-copy > small {
+    font-size: 9px;
+  }
+  .mentor-card > p {
+    font-size: 11px;
+  }
+  .mentor-card {
+    display: flex;
+    gap: 0;
+  }
+  .mentor-card h2 {
+    max-width: 270px;
+    font-size: 27px;
+  }
+  .mentor-card > p {
+    margin-top: 13px;
+    line-height: 1.9;
+  }
+  .mentor-person {
+    margin: 19px 0;
+  }
+  .mentor-person strong {
+    font-size: 11px;
+  }
+  .mentor-person span {
+    font-size: 10px;
+  }
+  .mentor-person .avatar {
+    height: 34px;
+    width: 34px;
+  }
+  .mentor-card > button {
+    font-size: 11px;
+    margin-top: 1px;
+    align-self: stretch;
+  }
+  .mentor-card-bottom {
+    padding: 12px 0 0;
+  }
+  .mentor-card-bottom > span:first-child {
+    font-size: 9px;
+  }
+  .panel-heading h2 {
+    font-size: 17px;
+  }
+  .reflection-prompt p,
+  .reflection-prompt button {
+    font-size: 11px;
+  }
+  .reading-time {
+    font-size: 9px;
+  }
+  .lesson-card > p {
+    font-size: 11px;
+  }
+  .lesson-card h2 {
+    font-size: 17px;
+  }
+  .lesson-card-footer {
+    font-size: 9px;
+  }
+  .lesson-card-top {
+    gap: 9px;
+  }
+  .lesson-card-top .pill {
+    font-size: 7px;
+  }
+  .lesson-card .small-eyebrow {
+    font-size: 7px;
+  }
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+  .lesson-card-top {
+    margin-bottom: 18px;
+  }
+  .lesson-card {
+    padding: 23px;
+  }
+  .lesson-card > p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .lesson-card h2 {
+    font-size: 21px;
+  }
+  .lesson-card .small-eyebrow {
+    font-size: 8px;
+  }
+  .lesson-card-top .action-symbol {
+    width: 39px;
+    height: 39px;
+  }
+  .reading-time {
+    font-size: 10px;
+  }
+  .lesson-card-footer {
+    font-size: 10px;
+  }
+  .modal .modal-intro {
+    font-size: 13px;
+  }
+  .modal .option-title {
+    font-size: 12px;
+  }
+  .modal .option-content > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .modal .option-content > small {
+    font-size: 10px;
+  }
+  .modal .action-context {
+    font-size: 10px;
+  }
+  .modal .button {
+    font-size: 11px;
+  }
+  .modal-actions > .text-button {
+    font-size: 10px;
+  }
+  .modal-actions > .fine-print {
+    max-width: none;
+    font-size: 10px;
+  }
+  .fine-print {
+    font-size: 10px;
+  }
+  .action-bottom-note {
+    font-size: 10px;
+  }
+  .modal .decision-option {
+    padding: 17px 14px;
+  }
+  .modal .option-title > span {
+    font-size: 12px;
+  }
+  .modal .learning-callout p {
+    font-size: 12px;
+  }
+  .modal .lesson-body p {
+    font-size: 14px;
+  }
+  .modal .lesson-deck {
+    font-size: 15px;
+  }
+  .lesson-example p,
+  .lesson-try p {
+    font-size: 13px;
+  }
+  .modal .quiz-option {
+    font-size: 12px;
+  }
+  .modal .quiz-feedback {
+    font-size: 12px;
+  }
+  .modal .concept-check h3 {
+    font-size: 16px;
+  }
+  .modal .form-label {
+    font-size: 12px;
+  }
+  .form-input {
+    font-size: 13px;
+  }
+  .welcome-steps p {
+    font-size: 12px;
+  }
+  .welcome-steps strong {
+    font-size: 13px;
+  }
+  .welcome-footnote {
+    font-size: 11px;
+  }
+  .welcome-steps > div > svg {
+    display: none;
+  }
+  .canvas-cell textarea {
+    font-size: 12px;
+  }
+  .canvas-cell-title {
+    font-size: 11px;
+  }
+  .canvas-prompt {
+    font-size: 10px;
+  }
+  .journal-card > p {
+    font-size: 13px;
+  }
+  .journal-learning > p {
+    font-size: 12px;
+  }
+  .modal .model-grid p {
+    font-size: 13px;
+  }
+  .modal .finance-line {
+    font-size: 12px;
+  }
+  .modal .report-hero small {
+    font-size: 11px;
+  }
+  .modal .gentle-warning {
+    font-size: 12px;
+  }
+  .modal .event-context {
+    font-size: 11px;
+  }
+  .venture-option p {
+    font-size: 12px;
+  }
+  .venture-option small {
+    font-size: 10px;
+  }
+  .venture-option .small-eyebrow {
+    font-size: 8px;
+  }
+  .modal .venture-option {
+    gap: 11px;
+  }
+  .venture-option .venture-monogram {
+    display: none;
+  }
+  .view-tabs > button {
+    min-height: 35px;
+  }
+  .search-box {
+    min-height: 40px;
+  }
+  .search-box input {
+    font-size: 12px;
+  }
+  .source-list strong {
+    font-size: 12px !important;
+  }
+  .source-list a > div > span {
+    font-size: 10px !important;
+  }
+  .canvas-prompt {
+    line-height: 1.8;
+  }
+  .source-credit {
+    font-size: 10px;
+  }
+  .problem-note input {
+    font-size: 12px;
+  }
+  .journal-card-footer button {
+    font-size: 11px;
+  }
+  .journal-card-footer {
+    font-size: 10px;
+  }
+  .modal .result-footer-note {
+    font-size: 10px;
+  }
+  .result-signals > div > span {
+    font-size: 9px;
+  }
+  .result-signals strong {
+    font-size: 28px;
+  }
+  .modal .form-input {
+    font-size: 14px;
+  }
+  .modal .note-prompt {
+    font-size: 11px;
+  }
+  .reflection-stats > div > span {
+    font-size: 11px;
+  }
+  .reflection-advice p {
+    font-size: 13px;
+  }
+  .reflection-question p {
+    font-size: 12px;
+  }
+  .assessment-signal > div:first-child {
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-copy {
+    width: 89%;
+  }
+  .hero-copy h2 {
+    font-size: 32px;
+  }
+  .hero-copy > p {
+    max-width: 220px;
+    font-size: 10px;
+  }
+  .hero-illustration {
+    height: 68%;
+    bottom: -4%;
+    right: -7%;
+  }
+  .hero-sticker {
+    bottom: 22px;
+    right: 15px;
+  }
+  .venture-hero {
+    min-height: 290px;
+  }
+  .hero-copy {
+    padding-bottom: 29px;
+  }
+  .metric-footer > span {
+    font-size: 8px;
+  }
+  .metric-unit {
+    font-size: 9px;
+  }
+  .mini-chart {
+    width: 29px;
+  }
+  .chart-empty span {
+    font-size: 10px;
+  }
+  .chart-empty small {
+    font-size: 8px;
+  }
+  .chart-legend {
+    font-size: 8px;
+  }
+  .modal .modal-actions {
+    align-items: stretch;
+  }
+  .modal .modal-actions > .button {
+    flex: 1;
+  }
+  .modal .modal-actions > .text-button {
+    align-self: center;
+  }
+  .modal .option-title {
+    gap: 8px;
+  }
+  .modal .option-content > p {
+    font-size: 11px;
+  }
+  .modal .action-context {
+    font-size: 9px;
+  }
+  .option-content > small {
+    font-size: 9px;
+  }
+  .result-signals > div > span {
+    font-size: 8px;
+  }
+}

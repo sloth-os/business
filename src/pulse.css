@@ -1,0 +1,171 @@
+.venture-pulse {
+  margin-top: 24px;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  padding: 22px 25px;
+  background: #fffefa;
+  border: 1px solid #e5e8df;
+  border-radius: 8px;
+}
+.pulse-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 190px;
+}
+.pulse-heading > svg {
+  color: #84946e;
+}
+.pulse-heading h2 {
+  font-size: 13px;
+  letter-spacing: -0.3px;
+}
+.pulse-heading p {
+  font-size: 10px;
+  color: #6d795f;
+  margin-top: 4px;
+}
+.pulse-signals {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex: 2;
+}
+.pulse-signal {
+  flex: 1;
+  min-width: 100px;
+}
+.pulse-signal > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 9px;
+  color: #6a795d;
+}
+.pulse-signal > div:first-child > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.pulse-signal strong {
+  font-size: 12px;
+  color: #526a43;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pulse-signal small {
+  font-size: 8px;
+  margin-left: 2px;
+  color: #6b795d;
+}
+.pulse-signal .progress-track {
+  height: 4px;
+}
+.pulse-ownership {
+  padding: 0 0 0 22px;
+  border-left: 1px solid #e4e9da;
+  text-align: center;
+  min-width: 115px;
+}
+.pulse-ownership > strong {
+  display: block;
+  font-size: 25px;
+  color: #657c51;
+  font-weight: 600;
+  font-family: var(--heading);
+}
+.pulse-ownership small {
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 2px;
+}
+.pulse-ownership > span {
+  font-size: 8px;
+  color: #687b58;
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+}
+.pulse-ownership:hover > span {
+  color: #a0653b;
+}
+@media (max-width: 1200px) {
+  .venture-pulse {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .pulse-heading {
+    flex: 1;
+    min-width: 220px;
+  }
+  .pulse-signals {
+    order: 3;
+    flex-basis: 100%;
+    gap: 30px;
+  }
+  .pulse-ownership {
+    margin-left: auto;
+    min-width: 100px;
+  }
+  .pulse-signal > div:first-child {
+    font-size: 10px;
+  }
+  .pulse-ownership > span {
+    font-size: 9px;
+  }
+}
+@media (max-width: 700px) {
+  .venture-pulse {
+    padding: 21px 22px;
+    gap: 23px;
+  }
+  .pulse-heading {
+    min-width: 0;
+    gap: 9px;
+  }
+  .pulse-heading h2 {
+    font-size: 13px;
+    max-width: 160px;
+    line-height: 1.6;
+  }
+  .pulse-heading p {
+    font-size: 10px;
+  }
+  .pulse-ownership {
+    padding-left: 15px;
+    min-width: 85px;
+  }
+  .pulse-ownership > span {
+    font-size: 8px;
+    gap: 3px;
+  }
+  .pulse-ownership > strong {
+    font-size: 26px;
+  }
+  .pulse-signals {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .pulse-signal {
+    min-width: 0;
+  }
+  .pulse-signal > div:first-child {
+    font-size: 11px;
+  }
+  .pulse-signal strong {
+    font-size: 13px;
+  }
+  .pulse-signal small {
+    font-size: 9px;
+  }
+  .pulse-signal .progress-track {
+    height: 5px;
+  }
+}
