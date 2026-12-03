@@ -504,7 +504,7 @@ export function manageDistrict(state, command) {
   if (command.type === "build") {
     const definition = facilities[command.facility];
     if (
-      !definition ||
+      !Object.hasOwn(facilities, command.facility) ||
       command.facility === "hq" ||
       !plots.some((p) => p.id === command.plotId)
     )
@@ -747,7 +747,7 @@ export function validateSimulation(sim) {
       (b) =>
         b &&
         plots.some((p) => p.id === b.plotId) &&
-        facilities[b.type] &&
+        Object.hasOwn(facilities, b.type) &&
         integer(b.level, 0, facilities[b.type].max) &&
         integer(b.readyWeek, 1, 15) &&
         (b.pendingLevel === null

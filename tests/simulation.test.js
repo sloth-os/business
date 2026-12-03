@@ -422,6 +422,18 @@ test("prospective migration endows a district without changing historic cash or 
 test("corrupt operations saves are rejected instead of allowing impossible resources", () => {
   const s = prepare();
   const variations = [
+    {
+      buildings: [
+        ...s.simulation.buildings,
+        {
+          plotId: "P1",
+          type: "constructor",
+          level: 1,
+          pendingLevel: null,
+          readyWeek: 1,
+        },
+      ],
+    },
     { points: 4 },
     { employees: -1 },
     { assignments: { production: 9, sales: 0, research: 0, support: 0 } },
